@@ -5,79 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seventh Frame — Reel No. 1: The Swamp</title>
 <style>
-  :root{ --red:#c33a21; --red-dark:#8e2413; --ink:#e8e2d4; --dim:#8b8578; }
+  :root{
+    --brass:#b08d57; --brass-hi:#e6c887; --brass-lo:#6e5327;
+    --copper:#9a5b33; --walnut:#2a1a10; --walnut2:#1a0f08;
+    --ink:#e9dfc9; --dim:#a08b62; --paper:#e7d9b4; --red:#a52f1b;
+  }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body{ margin:0; padding:0; background:#000; color:var(--ink);
-    font-family: Georgia, 'Times New Roman', serif; min-height:100%; }
-  body{ display:flex; flex-direction:column; align-items:center; padding:18px 12px 30px; }
-  header{ text-align:center; margin-bottom:10px; }
-  header h1{ font-size:1.05rem; letter-spacing:.35em; margin:0; font-weight:400; text-transform:uppercase; }
-  header p{ margin:5px 0 0; color:var(--dim); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; }
-  #stage{ position:relative; width:min(92vw,430px); }
-  #window{ position:relative; width:100%; aspect-ratio:3/3.9; overflow:hidden;
-    border-radius:50%/38%; background:#020604;
-    box-shadow:0 0 0 10px #14100c, 0 0 0 13px #2a2019, 0 0 90px rgba(0,0,0,1) inset, 0 24px 70px rgba(0,0,0,.9); }
+  html,body{ margin:0; padding:0; min-height:100%; color:var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    background:radial-gradient(120% 90% at 50% 0%, #17100a 0%, #0a0603 55%, #000 100%); }
+  body{ display:flex; flex-direction:column; align-items:center; padding:20px 12px 34px; }
+
+  /* ---------- the machine ---------- */
+  #machine{ position:relative; width:min(94vw,440px); padding:54px 20px 20px;
+    border-radius:26px;
+    background:linear-gradient(160deg, #3a2415 0%, var(--walnut) 34%, var(--walnut2) 78%, #120905 100%);
+    box-shadow:0 0 0 2px #060302, 0 0 0 5px var(--brass-lo), 0 0 0 7px #0a0603,
+      0 30px 80px rgba(0,0,0,.85), inset 0 1px 0 rgba(230,200,135,.25), inset 0 -18px 34px rgba(0,0,0,.55); }
+  .rivet{ position:absolute; width:13px; height:13px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
+    box-shadow:inset 0 -1px 2px rgba(0,0,0,.7), 0 1px 2px rgba(0,0,0,.8); }
+  .rivet.tl{ top:12px; left:12px; } .rivet.tr{ top:12px; right:12px; }
+  .rivet.bl{ bottom:12px; left:12px; } .rivet.br{ bottom:12px; right:12px; }
+  .gear{ position:absolute; top:8px; width:44px; height:44px; opacity:.92;
+    transition:transform 0.9s cubic-bezier(.3,1.2,.3,1); filter:drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
+  .gear.left{ left:44px; } .gear.right{ right:44px; width:34px; height:34px; top:13px; }
+
+  /* the reel disc, half-slotted into the top of the machine */
+  #reelwrap{ position:absolute; top:-86px; left:50%; transform:translateX(-50%);
+    width:190px; height:190px; pointer-events:none; z-index:0; }
+  #reel{ position:absolute; inset:0; border-radius:50%; }
+  #reel{ background:
+      radial-gradient(circle at 50% 50%, #d8c49a 0 13%, #8a6f42 14% 17%, rgba(0,0,0,0) 18%),
+      radial-gradient(circle at 50% 50%, #efe3c2 0 68%, #c9b183 78%, #8a6f42 92%, #5d4726 100%);
+    box-shadow:0 6px 24px rgba(0,0,0,.65), inset 0 0 0 3px rgba(110,83,39,.8), inset 0 0 34px rgba(110,83,39,.45);
+    transition:transform .7s cubic-bezier(.25,1.35,.3,1); }
+  #reel .thumb{ position:absolute; left:50%; top:50%; width:44px; height:56px; margin:-28px 0 0 -22px;
+    border-radius:5px; background-size:cover; background-position:center;
+    box-shadow:inset 0 0 0 2px rgba(60,44,18,.85), 0 1px 3px rgba(0,0,0,.4); }
+  #reel .hub{ position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
+    box-shadow:inset 0 -2px 4px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.5); }
+  #slot{ position:relative; height:14px; margin:-2px 26px 10px; border-radius:7px; z-index:2;
+    background:linear-gradient(#000, #17100a); box-shadow:inset 0 3px 6px #000, 0 1px 0 rgba(230,200,135,.22); }
+
+  header{ text-align:center; position:relative; z-index:2; }
+  header h1{ margin:2px 0 0; font-size:1.02rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; color:var(--brass-hi);
+    text-shadow:0 1px 0 #000, 0 0 14px rgba(230,200,135,.15); }
+  header p{ margin:5px 0 12px; color:var(--dim); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; }
+
+  /* ---------- the window ---------- */
+  #window{ position:relative; width:100%; aspect-ratio:394/804; overflow:hidden; border-radius:16px;
+    background:#020604; z-index:2;
+    box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708,
+      inset 0 0 44px rgba(0,0,0,.55); }
   .scene{ position:absolute; inset:0; opacity:0; pointer-events:none; }
   .scene.active{ opacity:1; }
-  .scene .img{ position:absolute; inset:-9%; background-size:cover; background-position:center;
-    will-change:transform; filter:saturate(1.05) contrast(1.03); }
-  .scene .mist{ position:absolute; inset:-12%; pointer-events:none; will-change:transform;
-    background:radial-gradient(ellipse 90% 55% at 50% 88%, rgba(190,230,205,.14), rgba(0,0,0,0) 60%); }
-  .scene .vig{ position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(ellipse 72% 62% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 88%, rgba(0,0,0,.92) 100%); }
+  .scene .back{ position:absolute; inset:-13%; background-size:cover; background-position:center; will-change:transform; }
+  .scene .shadow{ position:absolute; inset:-5%; background-size:cover; background-position:center;
+    filter:brightness(0) blur(7px); opacity:.5; will-change:transform; }
+  .scene .mid{ position:absolute; inset:-5%; background-size:cover; background-position:center; will-change:transform; }
+  .scene .glow{ position:absolute; inset:-10%; pointer-events:none; mix-blend-mode:screen; will-change:transform;
+    background:radial-gradient(ellipse 62% 42% at 50% 30%, rgba(255,196,96,.20), rgba(255,196,96,0) 62%); }
+  .scene .near{ position:absolute; inset:-8%; background-size:cover; background-position:center;
+    filter:blur(.7px); will-change:transform; }
   .scene.enter{ animation:swing .62s cubic-bezier(.2,1.4,.3,1) both; }
   .scene.leave{ animation:out .3s ease-in both; }
-  @keyframes swing{ 0%{ transform:translateX(46%) rotate(2.4deg); filter:blur(5px); opacity:.4;}
+  @keyframes swing{ 0%{ transform:translateX(46%) rotate(2.2deg); filter:blur(5px); opacity:.4;}
     70%{ transform:translateX(-2.5%) rotate(-.5deg); filter:blur(0); opacity:1;}
     100%{ transform:translateX(0) rotate(0); opacity:1;} }
   @keyframes out{ to{ transform:translateX(-38%) rotate(-2deg); filter:blur(5px); opacity:0;} }
-  #reeds{ position:absolute; left:-14%; right:-14%; bottom:-4%; height:34%; pointer-events:none; will-change:transform; opacity:.92; }
-  #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-  .mote{ position:absolute; border-radius:50%; background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
+  #fg{ position:absolute; inset:-11%; background:url(scenes/fg.png) center/cover no-repeat;
+    pointer-events:none; will-change:transform; z-index:5; }
+  #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:6; }
+  .mote{ position:absolute; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
     animation:drift linear infinite; }
   @keyframes drift{ from{ transform:translateY(12px);} to{ transform:translateY(-46px);} }
-  #caption{ min-height:2.6em; text-align:center; margin-top:18px; font-style:italic; font-size:1.02rem; color:var(--ink); padding:0 8px; }
-  #controls{ display:flex; align-items:center; gap:26px; margin-top:6px; }
-  #disc{ width:74px; height:74px; border-radius:50%; position:relative; flex:none;
-    background:radial-gradient(circle at 50% 50%, #3a332a 0 16%, #241d16 17% 62%, #171310 63%);
-    border:2px solid #453a2e; transition:transform .62s cubic-bezier(.2,1.3,.3,1); }
-  .dot{ position:absolute; left:50%; top:50%; width:9px; height:9px; margin:-4.5px; border-radius:50%;
-    background:#0a0908; border:1px solid #5a4c39; }
-  .dot.on{ background:#e8b34b; border-color:#e8b34b; box-shadow:0 0 8px rgba(232,179,75,.8); }
-  #lever{ flex:none; width:86px; height:86px; border-radius:50%; border:none; cursor:pointer;
-    background:radial-gradient(circle at 35% 30%, #e0573d, var(--red) 55%, var(--red-dark));
-    color:#fff; font-family:inherit; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
-    box-shadow:0 8px 22px rgba(0,0,0,.7), 0 3px 0 #5d1508; }
-  #lever:active{ transform:translateY(3px); box-shadow:0 3px 10px rgba(0,0,0,.7), 0 1px 0 #5d1508; }
-  #hint{ color:var(--dim); font-size:.78rem; text-align:center; margin-top:14px; line-height:1.5; padding:0 14px;}
-  #count{ color:var(--dim); font-size:.75rem; letter-spacing:.25em; margin-top:8px; }
+
+  /* whole-plate mode: the painting flat and entire, nothing hidden */
+  #machine.plate .scene .back, #machine.plate .scene .near, #machine.plate .scene .glow,
+  #machine.plate .scene .shadow, #machine.plate #fg, #machine.plate #dust{ display:none; }
+  #machine.plate .scene .mid{ inset:0 !important; transform:none !important; }
+
+  /* ---------- nameplate, caption, controls ---------- */
+  #plate-name{ margin:16px auto 0; width:fit-content; max-width:92%; text-align:center;
+    padding:7px 18px 8px; border-radius:6px; color:#2e2008;
+    background:linear-gradient(165deg, var(--brass-hi), var(--brass) 55%, #8a6a38);
+    box-shadow:inset 0 1px 0 rgba(255,246,214,.8), inset 0 -2px 4px rgba(60,40,8,.55), 0 3px 8px rgba(0,0,0,.6);
+    font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; text-shadow:0 1px 0 rgba(255,244,200,.5); }
+  #caption{ margin:14px auto 0; max-width:94%; text-align:center; padding:10px 16px 12px;
+    background:linear-gradient(#efe0ba, var(--paper) 60%, #d9c48f); color:#3a2c12;
+    border-radius:3px; transform:rotate(-.6deg);
+    box-shadow:0 4px 12px rgba(0,0,0,.55), inset 0 0 22px rgba(146,116,54,.35);
+    font-style:italic; font-size:1rem; min-height:2.9em; display:flex; align-items:center; justify-content:center; }
+  #controls{ display:flex; align-items:center; justify-content:center; gap:22px; margin-top:18px; }
+  #lever{ position:relative; width:92px; height:92px; border-radius:50%; border:none; cursor:pointer; flex:none;
+    background:radial-gradient(circle at 35% 28%, #e0573d, #b03318 55%, #6e1c0a);
+    box-shadow:0 0 0 4px var(--brass-lo), 0 0 0 6px #0a0603, 0 10px 24px rgba(0,0,0,.75), inset 0 -6px 12px rgba(0,0,0,.45);
+    color:#ffe9c9; font-family:inherit; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; }
+  #lever:active{ transform:translateY(3px) rotate(-4deg); }
+  #platebtn{ cursor:pointer; flex:none; padding:10px 14px; border-radius:8px;
+    background:linear-gradient(165deg, #463218, #241708); color:var(--brass-hi);
+    border:1px solid var(--brass-lo); font-family:inherit; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    box-shadow:0 4px 10px rgba(0,0,0,.6), inset 0 1px 0 rgba(230,200,135,.25); }
+  #count{ text-align:center; color:var(--dim); font-size:.72rem; letter-spacing:.3em; margin-top:14px; text-transform:uppercase; }
+  #hint{ color:#7d6c4e; font-size:.78rem; text-align:center; margin-top:10px; line-height:1.55; padding:0 16px; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Seventh Frame</h1>
-  <p>Reel No. 1 — The Swamp</p>
-</header>
 
-<div id="stage">
+<div id="machine">
+  <div id="reelwrap"><div id="reel"><div class="hub"></div></div></div>
+  <svg class="gear left" viewBox="0 0 100 100" aria-hidden="true"><path fill="#b08d57" d="M50 6 L56 18 A34 34 0 0 1 66 21 L79 14 L84 24 L73 33 A34 34 0 0 1 76 44 L89 48 L89 59 L76 62 A34 34 0 0 1 71 72 L79 83 L71 90 L61 81 A34 34 0 0 1 50 84 L44 96 L34 92 L37 79 A34 34 0 0 1 27 73 L15 80 L10 69 L20 61 A34 34 0 0 1 17 50 L4 44 L7 33 L20 32 A34 34 0 0 1 26 22 L20 10 L31 5 L39 16 A34 34 0 0 1 50 13 Z"/><circle cx="50" cy="50" r="13" fill="#241708"/><circle cx="50" cy="50" r="6" fill="#e6c887"/></svg>
+  <svg class="gear right" viewBox="0 0 100 100" aria-hidden="true"><path fill="#9a5b33" d="M50 6 L56 18 A34 34 0 0 1 66 21 L79 14 L84 24 L73 33 A34 34 0 0 1 76 44 L89 48 L89 59 L76 62 A34 34 0 0 1 71 72 L79 83 L71 90 L61 81 A34 34 0 0 1 50 84 L44 96 L34 92 L37 79 A34 34 0 0 1 27 73 L15 80 L10 69 L20 61 A34 34 0 0 1 17 50 L4 44 L7 33 L20 32 A34 34 0 0 1 26 22 L20 10 L31 5 L39 16 A34 34 0 0 1 50 13 Z"/><circle cx="50" cy="50" r="13" fill="#241708"/><circle cx="50" cy="50" r="6" fill="#e6c887"/></svg>
+  <div class="rivet tl"></div><div class="rivet tr"></div><div class="rivet bl"></div><div class="rivet br"></div>
+
+  <header>
+    <h1>Seventh Frame</h1>
+    <p>Pat. Pending — Hand-Cranked Picture Reel</p>
+  </header>
+  <div id="slot"></div>
+
   <div id="window" aria-label="Reel viewer">
     <div id="scenes"></div>
-    <svg id="reeds" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,140 C10,90 6,60 18,18 C24,64 26,96 30,140 Z M34,140 C40,104 44,78 58,44 C60,86 62,110 66,140 Z M330,140 C334,96 330,58 344,14 C350,62 354,98 358,140 Z M366,140 C370,108 376,82 388,50 C390,90 392,114 394,140 Z" fill="#060a07"/>
-      <path d="M60,140 C64,116 70,98 84,76 C86,108 88,124 90,140 Z M306,140 C310,112 316,92 328,70 C330,104 332,122 334,140 Z" fill="#0a100b"/>
-    </svg>
+    <div id="fg"></div>
     <div id="dust"></div>
   </div>
-</div>
 
-<div id="caption">The swamp, before anything happens.</div>
+  <div id="plate-name">Reel No. 1 — The Swamp</div>
+  <div id="caption">The swamp, before anything happens.</div>
 
-<div id="controls">
-  <div id="disc" aria-hidden="true"></div>
-  <button id="lever" type="button">Lever</button>
+  <div id="controls">
+    <button id="platebtn" type="button">Inspect the whole plate</button>
+    <button id="lever" type="button">Lever</button>
+  </div>
+  <div id="count">Scene 1 of 7</div>
+  <p id="hint">Pull the lever to turn the reel. Tilt your phone — or move your mouse — and the planes of the picture separate: the far shore crawls, the near moss rushes. The first pull also wakes the music box.</p>
 </div>
-<div id="count">SCENE 1 / 7</div>
-<p id="hint">Tap the lever to turn the disc. Tilt your phone — or move your mouse — to look inside the scene.<br>The first tap also wakes the music box.</p>
 
 <script>
 (function(){
@@ -91,7 +156,6 @@
     "The heron takes the moon.",
     "He knew you were watching."
   ];
-  // One chord per scene: Am — F — C — G — Am — F — E(sparse handled at scene 7)
   var CHORDS = [
     [220.00, 261.63, 329.63],
     [174.61, 220.00, 261.63],
@@ -101,24 +165,41 @@
     [174.61, 220.00, 349.23],
     [164.81, 196.00, 246.94]
   ];
-  var N = 7, cur = 0, started = false;
+  var N = 7, cur = 0, started = false, plateMode = false;
   var scenesEl = document.getElementById('scenes');
   var sceneEls = [];
   for (var i=0;i<N;i++){
     var s = document.createElement('div');
     s.className = 'scene' + (i===0 ? ' active' : '');
-    var img = document.createElement('div');
-    img.className = 'img';
-    img.style.backgroundImage = 'url(scenes/scene' + (i+1) + '.jpg)';
-    var mist = document.createElement('div');
-    mist.className = 'mist';
-    var vig = document.createElement('div');
-    vig.className = 'vig';
-    s.appendChild(img); s.appendChild(mist); s.appendChild(vig);
+    var back = document.createElement('div');
+    back.className = 'back';
+    back.style.backgroundImage = 'url(scenes/scene' + (i+1) + '-back.jpg)';
+    var shadow = document.createElement('div');
+    shadow.className = 'shadow';
+    shadow.style.backgroundImage = 'url(scenes/scene' + (i+1) + '.jpg)';
+    var mid = document.createElement('div');
+    mid.className = 'mid';
+    mid.style.backgroundImage = 'url(scenes/scene' + (i+1) + '.jpg)';
+    var glow = document.createElement('div');
+    glow.className = 'glow';
+    var near = document.createElement('div');
+    near.className = 'near';
+    near.style.backgroundImage = 'url(scenes/scene' + (i+1) + '-near.png)';
+    s.appendChild(back); s.appendChild(shadow); s.appendChild(mid); s.appendChild(glow); s.appendChild(near);
     scenesEl.appendChild(s);
-    sceneEls.push({root:s, img:img, mist:mist});
+    sceneEls.push({root:s, back:back, shadow:shadow, mid:mid, glow:glow, near:near});
   }
-  // dust / firefly motes
+  // reel disc thumbnails
+  var reel = document.getElementById('reel');
+  for (var k=0;k<N;k++){
+    var th = document.createElement('div');
+    th.className = 'thumb';
+    th.style.backgroundImage = 'url(scenes/scene' + (k+1) + '.jpg)';
+    var ang = (k/N)*360;
+    th.style.transform = 'rotate(' + ang + 'deg) translateY(-72px)';
+    reel.appendChild(th);
+  }
+  // dust motes
   var dust = document.getElementById('dust');
   for (var d=0; d<16; d++){
     var m = document.createElement('div');
@@ -132,21 +213,13 @@
     m.style.animationDelay = (-Math.random()*8)+'s';
     dust.appendChild(m);
   }
-  // disc dots
-  var disc = document.getElementById('disc');
-  var dots = [];
-  for (var k=0;k<N;k++){
-    var dot = document.createElement('div');
-    dot.className = 'dot' + (k===0 ? ' on' : '');
-    var ang = (k/N)*Math.PI*2 - Math.PI/2;
-    dot.style.transform = 'translate(' + Math.cos(ang)*25 + 'px,' + Math.sin(ang)*25 + 'px)';
-    disc.appendChild(dot); dots.push(dot);
-  }
   var captionEl = document.getElementById('caption');
   var countEl = document.getElementById('count');
+  var machine = document.getElementById('machine');
+  var gears = document.querySelectorAll('.gear');
 
   /* ---------- audio: music box + hiss + clunk, all synthesized ---------- */
-  var AC=null, master=null, hissGain=null, timer=null, step=0;
+  var AC=null, master=null, timer=null;
   function impulse(dur, decay){
     var rate = AC.sampleRate, len = rate*dur;
     var buf = AC.createBuffer(2, len, rate), ch0 = buf.getChannelData(0), ch1 = buf.getChannelData(1);
@@ -162,12 +235,11 @@
       var verbGain = AC.createGain(); verbGain.gain.value = 0.35;
       master.connect(AC.destination);
       master.connect(verb); verb.connect(verbGain); verbGain.connect(AC.destination);
-      // vinyl / room hiss
       var hlen = AC.sampleRate*2, hbuf = AC.createBuffer(1, hlen, AC.sampleRate), hd = hbuf.getChannelData(0);
       var last = 0;
       for (var j=0;j<hlen;j++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; hd[j] = last*3.2; }
       var hiss = AC.createBufferSource(); hiss.buffer = hbuf; hiss.loop = true;
-      hissGain = AC.createGain(); hissGain.gain.value = 0.015;
+      var hissGain = AC.createGain(); hissGain.gain.value = 0.015;
       hiss.connect(hissGain); hissGain.connect(AC.destination); hiss.start();
       schedule();
       timer = setInterval(schedule, 2400);
@@ -188,10 +260,7 @@
     if (!AC) return;
     var t = AC.currentTime + 0.06;
     var chord = CHORDS[cur];
-    if (cur === 6){ // the quiet scene: one low note, then room tone
-      pluck(chord[0], t, 0.10, false);
-      return;
-    }
+    if (cur === 6){ pluck(chord[0], t, 0.10, false); return; }
     var order = [0,1,2,1, 0,2,1,2];
     for (var s2=0;s2<order.length;s2++){
       var f = chord[order[s2]] * (s2%3===2 ? 2 : 1);
@@ -214,37 +283,51 @@
     var nf = AC.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=900; nf.Q.value=1.2;
     var ng = AC.createGain(); ng.gain.value=0.25;
     ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start(t);
+    // a little ratchet chatter after the clunk, like a gear train settling
+    for (var r=0;r<3;r++){
+      var rt = t + 0.05 + r*0.055;
+      var rs = AC.createBufferSource(); rs.buffer = nbuf;
+      var rf = AC.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=1500 + r*300; rf.Q.value=2;
+      var rg = AC.createGain(); rg.gain.value=0.10;
+      rs.connect(rf); rf.connect(rg); rg.connect(master); rs.start(rt);
+    }
   }
 
-  /* ---------- tilt / mouse parallax ---------- */
+  /* ---------- parallax: five planes, five speeds ---------- */
   var tx=0, ty=0, px=0, py=0;
   function onOrient(e){
     if (e.gamma===null || e.gamma===undefined) return;
-    tx = Math.max(-1, Math.min(1, e.gamma/22));
-    ty = Math.max(-1, Math.min(1, (e.beta-45)/22));
+    tx = Math.max(-1, Math.min(1, e.gamma/20));
+    ty = Math.max(-1, Math.min(1, (e.beta-45)/20));
   }
   window.addEventListener('deviceorientation', onOrient);
   window.addEventListener('mousemove', function(e){
-    tx = (e.clientX/window.innerWidth - 0.5)*1.6;
-    ty = (e.clientY/window.innerHeight - 0.5)*1.6;
+    tx = (e.clientX/window.innerWidth - 0.5)*1.7;
+    ty = (e.clientY/window.innerHeight - 0.5)*1.7;
   });
-  var reeds = document.getElementById('reeds');
+  var fg = document.getElementById('fg');
   function frame(){
-    px += (tx-px)*0.055; py += (ty-py)*0.055;
-    for (var i=0;i<N;i++){
-      var sc = sceneEls[i];
-      sc.img.style.transform = 'translate(' + (-px*14) + 'px,' + (-py*10) + 'px) scale(1.02)';
-      sc.mist.style.transform = 'translate(' + (-px*7) + 'px,' + (-py*5) + 'px)';
+    px += (tx-px)*0.06; py += (ty-py)*0.06;
+    if (!plateMode){
+      for (var i=0;i<N;i++){
+        var sc = sceneEls[i];
+        sc.back.style.transform   = 'translate(' + (-px*7)  + 'px,' + (-py*5)  + 'px)';
+        sc.shadow.style.transform = 'translate(' + (-px*20 + px*9) + 'px,' + (-py*14 + 7 + py*6) + 'px)';
+        sc.mid.style.transform    = 'translate(' + (-px*20) + 'px,' + (-py*14) + 'px)';
+        sc.glow.style.transform   = 'translate(' + (px*10)  + 'px,' + (py*7)   + 'px)';
+        sc.near.style.transform   = 'translate(' + (-px*44) + 'px,' + (-py*30) + 'px)';
+      }
+      fg.style.transform = 'translate(' + (-px*66) + 'px,' + (-py*42) + 'px)';
+      dust.style.transform = 'translate(' + (-px*82) + 'px,' + (-py*52) + 'px)';
     }
-    reeds.style.transform = 'translate(' + (-px*30) + 'px,0)';
-    dust.style.transform = 'translate(' + (-px*38) + 'px,' + (-py*16) + 'px)';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
   /* ---------- the lever ---------- */
-  var turns = 0;
+  var turns = 0, gearTurns = 0;
   function advance(){
+    if (plateMode) togglePlate();
     startAudio();
     if (AC && AC.state === 'suspended') AC.resume();
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function'){
@@ -252,24 +335,32 @@
     }
     clunk();
     var prev = sceneEls[cur];
-    cur = (cur+1) % N; turns++;
+    cur = (cur+1) % N; turns++; gearTurns++;
     var next = sceneEls[cur];
     prev.root.classList.add('leave');
     next.root.classList.add('active','enter');
     setTimeout(function(){ prev.root.classList.remove('active','leave'); }, 320);
     setTimeout(function(){ next.root.classList.remove('enter'); }, 680);
-    disc.style.transform = 'rotate(' + (turns*(360/N)) + 'deg)';
-    for (var i=0;i<N;i++) dots[i].classList.toggle('on', i===cur);
+    reel.style.transform = 'rotate(' + (turns*(360/N)) + 'deg)';
+    gears[0].style.transform = 'rotate(' + (gearTurns*160) + 'deg)';
+    gears[1].style.transform = 'rotate(' + (-gearTurns*220) + 'deg)';
     captionEl.textContent = CAPTIONS[cur];
-    countEl.textContent = 'SCENE ' + (cur+1) + ' / 7';
-    step = 0;
-    if (timer){ /* chord changes on next scheduled loop */ }
+    countEl.textContent = 'Scene ' + (cur+1) + ' of 7';
   }
   document.getElementById('lever').addEventListener('click', advance);
-  document.getElementById('window').addEventListener('click', advance);
+  document.getElementById('window').addEventListener('click', function(){ if(!plateMode) advance(); });
   window.addEventListener('keydown', function(e){
     if (e.key===' ' || e.key==='ArrowRight'){ e.preventDefault(); advance(); }
   });
+
+  /* ---------- whole plate ---------- */
+  var plateBtn = document.getElementById('platebtn');
+  function togglePlate(){
+    plateMode = !plateMode;
+    machine.classList.toggle('plate', plateMode);
+    plateBtn.textContent = plateMode ? 'Back in the viewer' : 'Inspect the whole plate';
+  }
+  plateBtn.addEventListener('click', togglePlate);
 })();
 </script>
 </body>
