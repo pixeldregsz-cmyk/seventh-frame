@@ -47,7 +47,7 @@
   #reel .thumb{ position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px;
     border-radius:50%; background:#241a10 center/cover no-repeat;
     box-shadow:inset 0 0 0 3px rgba(110,83,39,.95), inset 0 0 10px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.4); }
-  #reel .thumb.full{ background-image:url(m50/plate.jpg); }
+  #reel .thumb.full{ background-image:url(m50w/plate.jpg); }
   #reel .hub{ position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%;
     background:radial-gradient(circle at 38% 30%, #f0d79c, var(--brass) 52%, var(--brass-lo));
     box-shadow:inset 0 -3px 6px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,246,214,.7), 0 2px 5px rgba(0,0,0,.5); }
@@ -62,9 +62,9 @@
   #window{ position:relative; width:100%; aspect-ratio:675/1200; overflow:hidden; border-radius:16px;
     background:#060a12; z-index:2;
     box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708, inset 0 0 44px rgba(0,0,0,.5); }
-  #stack{ position:absolute; inset:0; filter:sepia(.16) contrast(1.03); animation:weave .38s steps(2) infinite; }
+  #stack{ position:absolute; inset:0; }
   @keyframes weave{ 0%{ transform:translate(0,0);} 25%{ transform:translate(.9px,-.7px);} 50%{ transform:translate(-.8px,.6px);} 75%{ transform:translate(.6px,.9px);} 100%{ transform:translate(0,0);} }
-  .L{ position:absolute; will-change:transform; }
+  .L{ position:absolute; }
   .L .in{ position:absolute; background-size:cover; background-position:center; }
   #Lplate{ position:absolute; inset:0; background-size:cover; background-position:center; display:none; }
   #machine.plate #stack, #machine.plate #grain{ display:none; }
@@ -76,9 +76,10 @@
   .swayR{ animation:swayR 4.6s ease-in-out infinite; transform-origin:62% 70%; }
   @keyframes swayR{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(-.8deg);} }
   .fogdrift{ animation:fogdrift 9s ease-in-out infinite alternate; }
-  @keyframes fogdrift{ from{ background-position:44% 50%; } to{ background-position:56% 50%; } }
+  .weave{ animation:weave .38s steps(2) infinite; }
+  @keyframes fogdrift{ from{ transform:translateX(-7px); } to{ transform:translateX(7px); } }
   #grain{ position:absolute; inset:-60px; z-index:40; pointer-events:none; opacity:.08;
-    background-image:url(m50/grain.jpg); background-size:280px; animation:grainflick .3s steps(3) infinite; }
+    background-image:url(m50w/grain.jpg); background-size:280px; animation:grainflick .3s steps(3) infinite; }
   @keyframes grainflick{ 0%{ background-position:0 0;} 33%{ background-position:60px 30px;} 66%{ background-position:-40px 70px;} 100%{ background-position:0 0;} }
   #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:36; }
   #dustFar{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:34; }
@@ -144,7 +145,7 @@
     <div id="dustFar"></div>
     <div id="dust"></div>
     <div id="grain"></div>
-    <div id="Lplate" style="background-image:url(m50/plate.jpg)"></div>
+    <div id="Lplate" style="background-image:url(m50w/plate.jpg)"></div>
   </div>
 
   <div id="plate-name">First Hoot — 1932, Fifty Layers</div>
@@ -177,53 +178,53 @@
 
   /* ---------- the nineteen plates ---------- */
   var SPEC = [
-    { f:'sky.png',          fx:1 },
-    { f:'stars1.png',       fx:1 },
-    { f:'moon_glow.png',    fx:2 },
-    { f:'moon.png',         fx:2 },
-    { f:'stars2.png',       fx:3 },
-    { f:'hillsA.png',       fx:4 },
-    { f:'hillsB.png',       fx:5 },
-    { f:'hillsC.png',       fx:6 },
-    { f:'river.png',        fx:6 },
-    { f:'river_shine.png',  fx:7 },
-    { f:'far.png',          fx:8 },
-    { f:'midL.png',         fx:10 },
-    { f:'midR.png',         fx:10 },
-    { f:'fog_high.png',     fx:11, cls:'fogdrift', fog:true },
-    { f:'fog_mid.png',      fx:12, cls:'fogdrift', fog:true },
-    { f:'fog_low.png',      fx:13, cls:'fogdrift', fog:true },
-    { f:'ground_shadow.png',fx:13 },
-    { f:'owl_shadow.png',   fx:14 },
-    { f:'bugs_back_glow.png', fx:15 },
-    { f:'bugs_back1.png',   fx:15 },
-    { f:'bugs_back2.png',   fx:16 },
-    { f:'legL.png',         fx:17 },
-    { f:'shoeL.png',        fx:18 },
-    { f:'legR.png',         fx:17 },
-    { f:'shoeR.png',        fx:18 },
-    { f:'log.png',          fx:18 },
-    { f:'body.png',         fx:19 },
-    { f:'belly.png',        fx:19 },
-    { f:'armL.png',         fx:20, cls:'swayL' },
-    { f:'gloveL.png',       fx:21, cls:'swayL' },
-    { f:'armR.png',         fx:20, cls:'swayR' },
-    { f:'gloveR.png',       fx:21, cls:'swayR' },
-    { f:'head.png',         fx:21, cls:'bob' },
-    { f:'tuft.png',         fx:22, cls:'bob' },
-    { f:'eyeL.png',         fx:23 },
-    { f:'eyeR.png',         fx:23 },
-    { f:'beak.png',         fx:24 },
-    { f:'bugs_front_glow.png', fx:25 },
-    { f:'bugs_front1.png',  fx:25 },
-    { f:'bugs_front2.png',  fx:26 },
-    { f:'nearTop.png',      fx:29 },
-    { f:'nearL.png',        fx:30 },
-    { f:'nearR.png',        fx:30 },
-    { f:'nearBottom.png',   fx:29 },
-    { f:'grass.png',        fx:33 },
-    { f:'scratches.png',    fx:0 },
-    { f:'vignette.png',     fx:0 }
+    { f:'sky.webp',          fx:1 },
+    { f:'stars1.webp',       fx:1 },
+    { f:'moon_glow.webp',    fx:2 },
+    { f:'moon.webp',         fx:2 },
+    { f:'stars2.webp',       fx:3 },
+    { f:'hillsA.webp',       fx:4 },
+    { f:'hillsB.webp',       fx:5 },
+    { f:'hillsC.webp',       fx:6 },
+    { f:'river.webp',        fx:6 },
+    { f:'river_shine.webp',  fx:7 },
+    { f:'far.webp',          fx:8 },
+    { f:'midL.webp',         fx:10 },
+    { f:'midR.webp',         fx:10 },
+    { f:'fog_high.webp',     fx:11, cls:'fogdrift', fog:true },
+    { f:'fog_mid.webp',      fx:12, cls:'fogdrift', fog:true },
+    { f:'fog_low.webp',      fx:13, cls:'fogdrift', fog:true },
+    { f:'ground_shadow.webp',fx:13 },
+    { f:'owl_shadow.webp',   fx:14 },
+    { f:'bugs_back_glow.webp', fx:15 },
+    { f:'bugs_back1.webp',   fx:15 },
+    { f:'bugs_back2.webp',   fx:16 },
+    { f:'legL.webp',         fx:17 },
+    { f:'shoeL.webp',        fx:18 },
+    { f:'legR.webp',         fx:17 },
+    { f:'shoeR.webp',        fx:18 },
+    { f:'log.webp',          fx:18 },
+    { f:'body.webp',         fx:19 },
+    { f:'belly.webp',        fx:19 },
+    { f:'armL.webp',         fx:20, cls:'swayL' },
+    { f:'gloveL.webp',       fx:21, cls:'swayL' },
+    { f:'armR.webp',         fx:20, cls:'swayR' },
+    { f:'gloveR.webp',       fx:21, cls:'swayR' },
+    { f:'head.webp',         fx:21, cls:'bob' },
+    { f:'tuft.webp',         fx:22, cls:'bob' },
+    { f:'eyeL.webp',         fx:23 },
+    { f:'eyeR.webp',         fx:23 },
+    { f:'beak.webp',         fx:24 },
+    { f:'bugs_front_glow.webp', fx:25 },
+    { f:'bugs_front1.webp',  fx:25 },
+    { f:'bugs_front2.webp',  fx:26 },
+    { f:'nearTop.webp',      fx:29 },
+    { f:'nearL.webp',        fx:30 },
+    { f:'nearR.webp',        fx:30 },
+    { f:'nearBottom.webp',   fx:29 },
+    { f:'grass.webp',        fx:33 },
+    { f:'scratches.webp',    fx:0, cls:'weave' },
+    { f:'vignette.webp',     fx:0 }
   ];
   var stack = document.getElementById('stack');
   var layers = [];
@@ -236,7 +237,7 @@
     var inner = document.createElement('div');
     inner.className = 'in' + (s.cls ? ' ' + s.cls : '');
     inner.style.inset = '0';
-    inner.style.backgroundImage = 'url(m50/' + s.f + ')';
+    inner.style.backgroundImage = 'url(m50w/' + s.f + ')';
     wrap.appendChild(inner);
     stack.appendChild(wrap);
     layers.push({ el: wrap, fx: s.fx, fy: Math.round(s.fx*0.68), fog: !!s.fog, inner: inner, sx: 0, sy: 0, rate: 0.09 + (s.fx/33)*0.13 });
