@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seventh Frame — Reel No. 1: The Swamp</title>
+<title>Seventh Frame — Master Scene: The Spiral</title>
 <style>
   :root{
     --brass:#b08d57; --brass-hi:#e6c887; --brass-lo:#6e5327;
-    --copper:#9a5b33; --walnut:#2a1a10; --walnut2:#1a0f08;
-    --ink:#e9dfc9; --dim:#a08b62; --paper:#e7d9b4; --red:#a52f1b;
+    --walnut:#2a1a10; --walnut2:#1a0f08;
+    --ink:#e9dfc9; --dim:#a08b62; --paper:#e7d9b4;
   }
   *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body{ margin:0; padding:0; min-height:100%; color:var(--ink);
@@ -16,85 +16,84 @@
     background:radial-gradient(120% 90% at 50% 0%, #17100a 0%, #0a0603 55%, #000 100%); }
   body{ display:flex; flex-direction:column; align-items:center; padding:20px 12px 34px; }
 
-  /* ---------- the machine ---------- */
-  #machine{ position:relative; width:min(94vw,440px); padding:54px 20px 20px;
+  #machine{ position:relative; width:min(94vw,440px); padding:58px 20px 20px; margin-top:112px;
     border-radius:26px;
     background:linear-gradient(160deg, #3a2415 0%, var(--walnut) 34%, var(--walnut2) 78%, #120905 100%);
     box-shadow:0 0 0 2px #060302, 0 0 0 5px var(--brass-lo), 0 0 0 7px #0a0603,
       0 30px 80px rgba(0,0,0,.85), inset 0 1px 0 rgba(230,200,135,.25), inset 0 -18px 34px rgba(0,0,0,.55); }
-  .rivet{ position:absolute; width:13px; height:13px; border-radius:50%;
+  .rivet{ position:absolute; width:13px; height:13px; border-radius:50%; z-index:4;
     background:radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
     box-shadow:inset 0 -1px 2px rgba(0,0,0,.7), 0 1px 2px rgba(0,0,0,.8); }
   .rivet.tl{ top:12px; left:12px; } .rivet.tr{ top:12px; right:12px; }
   .rivet.bl{ bottom:12px; left:12px; } .rivet.br{ bottom:12px; right:12px; }
-  .gear{ position:absolute; top:8px; width:44px; height:44px; opacity:.92;
-    transition:transform 0.9s cubic-bezier(.3,1.2,.3,1); filter:drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
-  .gear.left{ left:44px; } .gear.right{ right:44px; width:34px; height:34px; top:13px; }
 
-  /* the reel disc, half-slotted into the top of the machine */
-  #reelwrap{ position:absolute; top:-86px; left:50%; transform:translateX(-50%);
-    width:190px; height:190px; pointer-events:none; z-index:0; }
-  #reel{ position:absolute; inset:0; border-radius:50%; }
-  #reel{ background:
-      radial-gradient(circle at 50% 50%, #d8c49a 0 13%, #8a6f42 14% 17%, rgba(0,0,0,0) 18%),
-      radial-gradient(circle at 50% 50%, #efe3c2 0 68%, #c9b183 78%, #8a6f42 92%, #5d4726 100%);
-    box-shadow:0 6px 24px rgba(0,0,0,.65), inset 0 0 0 3px rgba(110,83,39,.8), inset 0 0 34px rgba(110,83,39,.45);
-    transition:transform .7s cubic-bezier(.25,1.35,.3,1); }
-  #reel .thumb{ position:absolute; left:50%; top:50%; width:44px; height:56px; margin:-28px 0 0 -22px;
-    border-radius:5px; background-size:cover; background-position:center;
-    box-shadow:inset 0 0 0 2px rgba(60,44,18,.85), 0 1px 3px rgba(0,0,0,.4); }
-  #reel .hub{ position:absolute; left:50%; top:50%; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%;
-    background:radial-gradient(circle at 38% 32%, var(--brass-hi), var(--brass) 55%, var(--brass-lo));
-    box-shadow:inset 0 -2px 4px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.5); }
-  #slot{ position:relative; height:14px; margin:-2px 26px 10px; border-radius:7px; z-index:2;
-    background:linear-gradient(#000, #17100a); box-shadow:inset 0 3px 6px #000, 0 1px 0 rgba(230,200,135,.22); }
+  /* real gear photographs, keyed and dropped onto the walnut */
+  .gearimg{ position:absolute; z-index:3; pointer-events:none;
+    filter:drop-shadow(0 4px 5px rgba(0,0,0,.75)) drop-shadow(0 0 1px rgba(0,0,0,.6));
+    transition:transform 1s cubic-bezier(.3,1.15,.3,1); }
+  #gearL{ width:64px; height:64px; top:16px; left:30px; }
+  #gearR{ width:46px; height:46px; top:24px; right:34px; }
+
+  /* the reel disc: tilted like a physical disc slotted into the machine */
+  #reelwrap{ position:absolute; top:-104px; left:50%; width:196px; height:196px; z-index:1;
+    transform:translateX(-50%); perspective:520px; pointer-events:none; }
+  #reelshade{ position:absolute; left:50%; bottom:-16px; width:190px; height:30px; transform:translateX(-50%);
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.65), rgba(0,0,0,0) 70%); }
+  #reel{ position:absolute; inset:0; border-radius:50%;
+    transform:rotateX(34deg);
+    transform-style:preserve-3d;
+    background:
+      radial-gradient(circle at 50% 50%, #d8c49a 0 12%, #8a6f42 13% 16%, rgba(0,0,0,0) 17%),
+      radial-gradient(circle at 42% 36%, #f4e9cb 0 55%, #d9c491 74%, #a5854f 90%, #6e5327 100%);
+    box-shadow:
+      inset 0 -14px 26px rgba(90,64,20,.55),
+      inset 0 10px 18px rgba(255,250,230,.55),
+      inset 0 0 0 3px rgba(110,83,39,.85),
+      inset 0 0 44px rgba(110,83,39,.4),
+      0 18px 30px rgba(0,0,0,.55);
+    transition:transform .8s cubic-bezier(.25,1.35,.3,1); }
+  #reel .thumb{ position:absolute; left:50%; top:50%; width:42px; height:56px; margin:-28px 0 0 -21px;
+    border-radius:5px; background:#241a10 center/cover no-repeat;
+    box-shadow:inset 0 0 0 2px rgba(60,44,18,.9), inset 0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
+  #reel .thumb.full{ background-image:url(m/plate.jpg); }
+  #reel .hub{ position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%;
+    background:radial-gradient(circle at 38% 30%, #f0d79c, var(--brass) 52%, var(--brass-lo));
+    box-shadow:inset 0 -3px 6px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,246,214,.7), 0 2px 5px rgba(0,0,0,.5); }
+  #slot{ position:relative; height:15px; margin:0 24px 12px; border-radius:7px; z-index:2;
+    background:linear-gradient(#000, #17100a); box-shadow:inset 0 4px 8px #000, 0 1px 0 rgba(230,200,135,.22); }
 
   header{ text-align:center; position:relative; z-index:2; }
   header h1{ margin:2px 0 0; font-size:1.02rem; font-weight:400; letter-spacing:.38em; text-transform:uppercase; color:var(--brass-hi);
     text-shadow:0 1px 0 #000, 0 0 14px rgba(230,200,135,.15); }
   header p{ margin:5px 0 12px; color:var(--dim); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; }
 
-  /* ---------- the window ---------- */
-  #window{ position:relative; width:100%; aspect-ratio:640/880; overflow:hidden; border-radius:16px;
-    background:#020604; z-index:2;
+  #window{ position:relative; width:100%; aspect-ratio:675/1200; overflow:hidden; border-radius:16px;
+    background:#060a12; z-index:2;
     box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708,
-      inset 0 0 44px rgba(0,0,0,.55); }
-  .scene{ position:absolute; inset:0; opacity:0; pointer-events:none; }
-  .scene.active{ opacity:1; }
-  .scene .back{ position:absolute; inset:-6%; background-size:cover; background-position:center; will-change:transform; }
-  .scene .far{ position:absolute; inset:-7%; background-size:cover; background-position:center; will-change:transform; }
-  .scene .fog{ position:absolute; inset:-9%; background-size:cover; background-position:center;
-    will-change:transform,opacity; animation:fogdrift 9s ease-in-out infinite alternate; }
+      inset 0 0 44px rgba(0,0,0,.5); }
+  .L{ position:absolute; background-size:cover; background-position:center; will-change:transform; }
+  #Lbg{ inset:-4%; } #Lfar{ inset:-6%; } #Lmid{ inset:-7%; }
+  #Lfog{ inset:-9%; animation:fogdrift 9s ease-in-out infinite alternate; }
   @keyframes fogdrift{ from{ background-position:44% 50%; } to{ background-position:56% 50%; } }
-  .scene .subj{ position:absolute; inset:-6%; background-size:cover; background-position:center; will-change:transform;
-    filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
-  .scene .near{ position:absolute; inset:-9%; background-size:cover; background-position:center;
-    filter:blur(.8px); will-change:transform; }
-  .scene .plate{ position:absolute; inset:0; background-size:cover; background-position:center; display:none; }
-  .scene.enter{ animation:swing .62s cubic-bezier(.2,1.4,.3,1) both; }
-  .scene.leave{ animation:out .3s ease-in both; }
-  @keyframes swing{ 0%{ transform:translateX(46%) rotate(2.2deg); filter:blur(5px); opacity:.4;}
-    70%{ transform:translateX(-2.5%) rotate(-.5deg); filter:blur(0); opacity:1;}
-    100%{ transform:translateX(0) rotate(0); opacity:1;} }
-  @keyframes out{ to{ transform:translateX(-38%) rotate(-2deg); filter:blur(5px); opacity:0;} }
-  #fg{ display:none; }
+  #Lsubj{ inset:-6%; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  #Lnear{ inset:-10%; filter:blur(.8px); }
+  #Lplate{ inset:0; display:none; }
+  #machine.plate #Lbg, #machine.plate #Lfar, #machine.plate #Lmid, #machine.plate #Lfog,
+  #machine.plate #Lsubj, #machine.plate #Lnear, #machine.plate #dust{ display:none; }
+  #machine.plate #Lplate{ display:block; }
   #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:6; }
   .mote{ position:absolute; border-radius:50%;
     background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
     animation:drift linear infinite; }
-  @keyframes drift{ from{ transform:translateY(12px);} to{ transform:translateY(-46px);} }
+  @keyframes drift{ from{ transform:translateY(12px);} to{ transform:translateY(-52px);} }
+  .push{ animation:pushin .9s cubic-bezier(.25,1.2,.3,1); }
+  @keyframes pushin{ 0%{ transform:scale(1);} 35%{ transform:scale(1.035);} 100%{ transform:scale(1);} }
 
-  /* whole-plate mode: the painting flat and entire, nothing hidden */
-  #machine.plate .scene .back, #machine.plate .scene .far, #machine.plate .scene .fog,
-  #machine.plate .scene .subj, #machine.plate .scene .near, #machine.plate #fg, #machine.plate #dust{ display:none; }
-  #machine.plate .scene .plate{ display:block; }
-
-  /* ---------- nameplate, caption, controls ---------- */
-  #plate-name{ margin:16px auto 0; width:fit-content; max-width:92%; text-align:center;
-    padding:7px 18px 8px; border-radius:6px; color:#2e2008;
+  #plate-name{ margin:16px auto 0; width:fit-content; max-width:94%; text-align:center;
+    padding:7px 16px 8px; border-radius:6px; color:#2e2008;
     background:linear-gradient(165deg, var(--brass-hi), var(--brass) 55%, #8a6a38);
     box-shadow:inset 0 1px 0 rgba(255,246,214,.8), inset 0 -2px 4px rgba(60,40,8,.55), 0 3px 8px rgba(0,0,0,.6);
-    font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; text-shadow:0 1px 0 rgba(255,244,200,.5); }
+    font-size:.74rem; letter-spacing:.26em; text-transform:uppercase; text-shadow:0 1px 0 rgba(255,244,200,.5); }
   #caption{ margin:14px auto 0; max-width:94%; text-align:center; padding:10px 16px 12px;
     background:linear-gradient(#efe0ba, var(--paper) 60%, #d9c48f); color:#3a2c12;
     border-radius:3px; transform:rotate(-.6deg);
@@ -110,16 +109,18 @@
     background:linear-gradient(165deg, #463218, #241708); color:var(--brass-hi);
     border:1px solid var(--brass-lo); font-family:inherit; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
     box-shadow:0 4px 10px rgba(0,0,0,.6), inset 0 1px 0 rgba(230,200,135,.25); }
-  #count{ text-align:center; color:var(--dim); font-size:.72rem; letter-spacing:.3em; margin-top:14px; text-transform:uppercase; }
-  #hint{ color:#7d6c4e; font-size:.78rem; text-align:center; margin-top:10px; line-height:1.55; padding:0 16px; }
+  #hint{ color:#7d6c4e; font-size:.78rem; text-align:center; margin-top:14px; line-height:1.55; padding:0 16px; }
 </style>
 </head>
 <body>
 
 <div id="machine">
-  <div id="reelwrap"><div id="reel"><div class="hub"></div></div></div>
-  <svg class="gear left" viewBox="0 0 100 100" aria-hidden="true"><path fill="#b08d57" d="M50 6 L56 18 A34 34 0 0 1 66 21 L79 14 L84 24 L73 33 A34 34 0 0 1 76 44 L89 48 L89 59 L76 62 A34 34 0 0 1 71 72 L79 83 L71 90 L61 81 A34 34 0 0 1 50 84 L44 96 L34 92 L37 79 A34 34 0 0 1 27 73 L15 80 L10 69 L20 61 A34 34 0 0 1 17 50 L4 44 L7 33 L20 32 A34 34 0 0 1 26 22 L20 10 L31 5 L39 16 A34 34 0 0 1 50 13 Z"/><circle cx="50" cy="50" r="13" fill="#241708"/><circle cx="50" cy="50" r="6" fill="#e6c887"/></svg>
-  <svg class="gear right" viewBox="0 0 100 100" aria-hidden="true"><path fill="#9a5b33" d="M50 6 L56 18 A34 34 0 0 1 66 21 L79 14 L84 24 L73 33 A34 34 0 0 1 76 44 L89 48 L89 59 L76 62 A34 34 0 0 1 71 72 L79 83 L71 90 L61 81 A34 34 0 0 1 50 84 L44 96 L34 92 L37 79 A34 34 0 0 1 27 73 L15 80 L10 69 L20 61 A34 34 0 0 1 17 50 L4 44 L7 33 L20 32 A34 34 0 0 1 26 22 L20 10 L31 5 L39 16 A34 34 0 0 1 50 13 Z"/><circle cx="50" cy="50" r="13" fill="#241708"/><circle cx="50" cy="50" r="6" fill="#e6c887"/></svg>
+  <div id="reelwrap">
+    <div id="reel"><div class="hub"></div></div>
+    <div id="reelshade"></div>
+  </div>
+  <img class="gearimg" id="gearL" src="m/gear.png" alt="">
+  <img class="gearimg" id="gearR" src="m/gear.png" alt="">
   <div class="rivet tl"></div><div class="rivet tr"></div><div class="rivet bl"></div><div class="rivet br"></div>
 
   <header>
@@ -128,206 +129,184 @@
   </header>
   <div id="slot"></div>
 
-  <div id="window" aria-label="Reel viewer">
-    <div id="scenes"></div>
-    <div id="fg"></div>
+  <div id="window" aria-label="Master scene viewer">
+    <div class="L" id="Lbg"   style="background-image:url(m/bg.jpg)"></div>
+    <div class="L" id="Lfar"  style="background-image:url(m/far.png)"></div>
+    <div class="L" id="Lmid"  style="background-image:url(m/mid.png)"></div>
+    <div class="L" id="Lfog"  style="background-image:url(m/fog.png)"></div>
+    <div class="L" id="Lsubj" style="background-image:url(m/subj.png)"></div>
+    <div class="L" id="Lnear" style="background-image:url(m/near.png)"></div>
+    <div class="L" id="Lplate" style="background-image:url(m/plate.jpg)"></div>
     <div id="dust"></div>
   </div>
 
-  <div id="plate-name">Reel No. 2 — First Hoot</div>
-  <div id="caption">Dusk, and the log is empty.</div>
+  <div id="plate-name">First Hoot — Master Scene</div>
+  <div id="caption">The Spiral. One scene, built to standard, before the other six are shot.</div>
 
   <div id="controls">
     <button id="platebtn" type="button">Inspect the whole plate</button>
-    <button id="lever" type="button">Lever</button>
+    <button id="lever" type="button">Crank</button>
   </div>
-  <div id="count">Scene 1 of 7</div>
-  <p id="hint">Pull the lever to turn the reel. Every scene is six separate plates — sky, far trees, fog, the little owl, near trees, and the drifting dust — and tilting your phone slides them against each other. Lean hard and the fog thins, like you're leaning through it. Each scene also adds an instrument to the music. Listen for what the sixth scene takes away.</p>
+  <p id="hint">Tilt your phone and the eight plates slide against each other — painted sky, far shore, the blue tree row, the fog, the owl, the near trunks, the dust. Crank the lever and the gears turn, the disc steps, and the little orchestra plays the scene. If this one lands, the other six get shot exactly this way: every plate its own picture, nothing sliced from a strip.</p>
 </div>
 
 <script>
 (function(){
   "use strict";
-  var CAPTIONS = [
-    "Dusk, and the log is empty.",
-    "The moon takes its seat.",
-    "One small light says hello.",
-    "She has never seen a firefly before.",
-    "The whole family comes to watch.",
-    "Her first hoot scares the lights away.",
-    "Her second one brings them all home."
-  ];
-  var CHORDS = [
-    [220.00, 261.63, 329.63],
-    [174.61, 220.00, 261.63],
-    [130.81, 164.81, 196.00],
-    [196.00, 246.94, 293.66],
-    [220.00, 261.63, 329.63],
-    [174.61, 220.00, 349.23],
-    [164.81, 196.00, 246.94]
-  ];
-  var N = 7, cur = 0, started = false, plateMode = false;
-  var scenesEl = document.getElementById('scenes');
-  var sceneEls = [];
-  function layer(cls, url){
-    var d = document.createElement('div');
-    d.className = cls;
-    d.style.backgroundImage = 'url(' + url + ')';
-    return d;
-  }
-  for (var i=0;i<N;i++){
-    var s = document.createElement('div');
-    s.className = 'scene' + (i===0 ? ' active' : '');
-    var back = layer('back', 'c2/back' + (i+1) + '.jpg');
-    var far  = layer('far',  'c2/far'  + (i+1) + '.png');
-    var fog  = layer('fog',  'c2/fog'  + (i+1) + '.png');
-    var subj = layer('subj', 'c2/subj' + (i+1) + '.png');
-    var near = layer('near', 'c2/near' + (i+1) + '.png');
-    var plate = layer('plate', 'c2/plate' + (i+1) + '.jpg');
-    s.appendChild(back); s.appendChild(far); s.appendChild(fog);
-    s.appendChild(subj); s.appendChild(near); s.appendChild(plate);
-    scenesEl.appendChild(s);
-    sceneEls.push({root:s, back:back, far:far, fog:fog, subj:subj, near:near});
-  }
-  // reel disc thumbnails
+  var N_SLOTS = 7;
   var reel = document.getElementById('reel');
-  for (var k=0;k<N;k++){
+  for (var k=0;k<N_SLOTS;k++){
     var th = document.createElement('div');
-    th.className = 'thumb';
-    th.style.backgroundImage = 'url(c2/plate' + (k+1) + '.jpg)';
-    var ang = (k/N)*360;
-    th.style.transform = 'rotate(' + ang + 'deg) translateY(-72px)';
+    th.className = 'thumb' + (k===0 ? ' full' : '');
+    var ang = (k/N_SLOTS)*360;
+    th.style.transform = 'rotate(' + ang + 'deg) translateY(-74px)';
     reel.appendChild(th);
   }
-  // dust motes
   var dust = document.getElementById('dust');
-  for (var d=0; d<16; d++){
+  for (var d=0; d<18; d++){
     var m = document.createElement('div');
     m.className = 'mote';
     var sz = 4 + Math.random()*9;
     m.style.width = sz+'px'; m.style.height = sz+'px';
     m.style.left = (Math.random()*96)+'%';
-    m.style.top = (25+Math.random()*70)+'%';
+    m.style.top = (20+Math.random()*72)+'%';
     m.style.opacity = (0.25+Math.random()*0.55).toFixed(2);
     m.style.animationDuration = (5+Math.random()*7)+'s';
     m.style.animationDelay = (-Math.random()*8)+'s';
     dust.appendChild(m);
   }
-  var captionEl = document.getElementById('caption');
-  var countEl = document.getElementById('count');
   var machine = document.getElementById('machine');
-  var gears = document.querySelectorAll('.gear');
+  var plateMode = false;
 
-  /* ---------- audio: music box + hiss + clunk, all synthesized ---------- */
-  var AC=null, master=null, timer=null;
+  /* ---------- parallax: eight plates, eight speeds ---------- */
+  var layers = [
+    { el: document.getElementById('Lbg'),   fx: 4,  fy: 3  },
+    { el: document.getElementById('Lfar'),  fx: 10, fy: 7  },
+    { el: document.getElementById('Lmid'),  fx: 18, fy: 12 },
+    { el: document.getElementById('Lfog'),  fx: 27, fy: 17 },
+    { el: document.getElementById('Lsubj'), fx: 38, fy: 25 },
+    { el: document.getElementById('Lnear'), fx: 62, fy: 40 }
+  ];
+  var tx=0, ty=0, px=0, py=0;
+  window.addEventListener('deviceorientation', function(e){
+    if (e.gamma===null || e.gamma===undefined) return;
+    tx = Math.max(-1, Math.min(1, e.gamma/20));
+    ty = Math.max(-1, Math.min(1, (e.beta-45)/20));
+  });
+  window.addEventListener('mousemove', function(e){
+    tx = (e.clientX/window.innerWidth - 0.5)*1.7;
+    ty = (e.clientY/window.innerHeight - 0.5)*1.7;
+  });
+  function frame(){
+    px += (tx-px)*0.06; py += (ty-py)*0.06;
+    if (!plateMode){
+      var lean = Math.min(1, Math.abs(px) + Math.abs(py)*0.6);
+      for (var i=0;i<layers.length;i++){
+        var L = layers[i];
+        L.el.style.transform = 'translate(' + (-px*L.fx) + 'px,' + (-py*L.fy) + 'px)';
+      }
+      document.getElementById('Lfog').style.opacity = (0.95 - lean*0.5).toFixed(2);
+      dust.style.transform = 'translate(' + (-px*84) + 'px,' + (-py*54) + 'px)';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- the little orchestra: a 1930s cartoon miniature ---------- */
+  var AC=null, master=null, started=false, stepTimer=null, step=0, bar=0;
   function impulse(dur, decay){
     var rate = AC.sampleRate, len = rate*dur;
-    var buf = AC.createBuffer(2, len, rate), ch0 = buf.getChannelData(0), ch1 = buf.getChannelData(1);
-    for (var j=0;j<len;j++){ var v = (Math.random()*2-1)*Math.pow(1-j/len, decay); ch0[j]=v; ch1[j]=(Math.random()*2-1)*Math.pow(1-j/len, decay); }
+    var buf = AC.createBuffer(2, len, rate), c0 = buf.getChannelData(0), c1 = buf.getChannelData(1);
+    for (var j=0;j<len;j++){ var v=(Math.random()*2-1)*Math.pow(1-j/len, decay); c0[j]=v; c1[j]=(Math.random()*2-1)*Math.pow(1-j/len, decay); }
     return buf;
   }
   function startAudio(){
     if (started) return; started = true;
     try{
       AC = new (window.AudioContext || window.webkitAudioContext)();
-      master = AC.createGain(); master.gain.value = 0.9;
-      var verb = AC.createConvolver(); verb.buffer = impulse(2.8, 2.6);
-      var verbGain = AC.createGain(); verbGain.gain.value = 0.35;
-      master.connect(AC.destination);
-      master.connect(verb); verb.connect(verbGain); verbGain.connect(AC.destination);
-      var hlen = AC.sampleRate*2, hbuf = AC.createBuffer(1, hlen, AC.sampleRate), hd = hbuf.getChannelData(0);
-      var last = 0;
-      for (var j=0;j<hlen;j++){ var w = Math.random()*2-1; last = (last + 0.02*w)/1.02; hd[j] = last*3.2; }
-      var hiss = AC.createBufferSource(); hiss.buffer = hbuf; hiss.loop = true;
-      var hissGain = AC.createGain(); hissGain.gain.value = 0.015;
-      hiss.connect(hissGain); hissGain.connect(AC.destination); hiss.start();
-      schedule();
-      timer = setInterval(schedule, 2400);
-    }catch(e){ /* audio unavailable; the reel still turns */ }
+      master = AC.createGain(); master.gain.value = 0.85;
+      var verb = AC.createConvolver(); verb.buffer = impulse(1.9, 2.8);
+      var vg = AC.createGain(); vg.gain.value = 0.22;
+      master.connect(AC.destination); master.connect(verb); verb.connect(vg); vg.connect(AC.destination);
+      var hlen = AC.sampleRate*2, hb = AC.createBuffer(1, hlen, AC.sampleRate), hd = hb.getChannelData(0), last=0;
+      for (var j=0;j<hlen;j++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; hd[j]=last*3.0; }
+      var hiss = AC.createBufferSource(); hiss.buffer=hb; hiss.loop=true;
+      var hg = AC.createGain(); hg.gain.value=0.012;
+      hiss.connect(hg); hg.connect(AC.destination); hiss.start();
+      stepTimer = setInterval(tick, 214); // ~140bpm eighth notes
+    }catch(e){ /* no audio; the scene still turns */ }
   }
-  function pluck(freq, t, vol, bright){
-    var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+  function piano(freq, t, vol){
+    // honky-tonk: two slightly detuned voices, fast decay
+    [0, 4].forEach(function(cents){
+      var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+      o.type='triangle'; o.frequency.value=freq; o.detune.value=cents;
+      o2.type='sine'; o2.frequency.value=freq*2; o2.detune.value=cents;
+      var g2 = AC.createGain(); g2.gain.value=0.3;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(vol, t+0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+0.85);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+      o.start(t); o2.start(t); o.stop(t+0.9); o2.stop(t+0.9);
+    });
+  }
+  function bass(freq, t){
+    var o = AC.createOscillator(), g = AC.createGain();
     o.type='sine'; o.frequency.value=freq;
-    o2.type='triangle'; o2.frequency.value=freq*2;
-    var g2 = AC.createGain(); g2.gain.value = 0.25;
+    var o2 = AC.createOscillator(), g2 = AC.createGain();
+    o2.type='triangle'; o2.frequency.value=freq; g2.gain.value=0.4;
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + (bright?1.6:2.2));
+    g.gain.linearRampToValueAtTime(0.11, t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+0.4);
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
-    o.start(t); o2.start(t); o.stop(t+2.4); o2.stop(t+2.4);
+    o.start(t); o2.start(t); o.stop(t+0.45); o2.stop(t+0.45);
   }
-  function pad(freq, t, vol, dur){
-    var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
-    o.type='triangle'; o.frequency.value=freq;
-    o2.type='triangle'; o2.frequency.value=freq*1.005;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t+0.5);
-    g.gain.setValueAtTime(vol, t+dur-0.5);
-    g.gain.linearRampToValueAtTime(0, t+dur);
-    o.connect(g); o2.connect(g); g.connect(master);
-    o.start(t); o2.start(t); o.stop(t+dur); o2.stop(t+dur);
-  }
-  function flute(freq, t, vol){
-    var o = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
-    o.type='sine'; o.frequency.value=freq;
-    lfo.frequency.value=5.2; lg.gain.value=freq*0.006;
+  function clarinet(freq, t, dur){
+    var o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
+    var lfo = AC.createOscillator(), lg = AC.createGain();
+    o.type='square';
+    o.frequency.setValueAtTime(freq*0.94, t);
+    o.frequency.exponentialRampToValueAtTime(freq, t+0.07);
+    f.type='lowpass'; f.frequency.value=1500; f.Q.value=1.1;
+    lfo.frequency.value=5.4; lg.gain.value=freq*0.007;
     lfo.connect(lg); lg.connect(o.frequency);
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t+0.12);
+    g.gain.linearRampToValueAtTime(0.045, t+0.05);
+    g.gain.setValueAtTime(0.045, t+dur-0.06);
+    g.gain.linearRampToValueAtTime(0, t+dur);
+    o.connect(f); f.connect(g); g.connect(master);
+    o.start(t); lfo.start(t); o.stop(t+dur+0.05); lfo.stop(t+dur+0.05);
+  }
+  function bell(freq, t){
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type='sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.02, t+0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, t+1.1);
-    o.connect(g); g.connect(master);
-    o.start(t); lfo.start(t); o.stop(t+1.2); lfo.stop(t+1.2);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+1.2);
   }
-  function hoot(t, vol, sad){
-    // two falling tones: hoo-hoo. The sad one is shorter and flatter.
-    var notes = sad ? [[330,0]] : [[392,0],[330,0.34]];
-    for (var h=0; h<notes.length; h++){
-      var f = notes[h][0], st = t + notes[h][1];
-      var o = AC.createOscillator(), g = AC.createGain();
+  function hoot(t){
+    [[392,0],[330,0.34]].forEach(function(n){
+      var o = AC.createOscillator(), g = AC.createGain(), st = t + n[1];
       o.type='sine';
-      o.frequency.setValueAtTime(f*1.08, st);
-      o.frequency.exponentialRampToValueAtTime(f*0.94, st + (sad?0.28:0.3));
+      o.frequency.setValueAtTime(n[0]*1.08, st);
+      o.frequency.exponentialRampToValueAtTime(n[0]*0.94, st+0.3);
       g.gain.setValueAtTime(0, st);
-      g.gain.linearRampToValueAtTime(vol, st+0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, st + (sad?0.3:0.34));
-      o.connect(g); g.connect(master);
-      o.start(st); o.stop(st+0.4);
-    }
+      g.gain.linearRampToValueAtTime(0.07, st+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, st+0.34);
+      o.connect(g); g.connect(master); o.start(st); o.stop(st+0.4);
+    });
   }
-  function schedule(){
-    if (!AC) return;
-    var t = AC.currentTime + 0.06;
-    var chord = CHORDS[cur];
-    // Scene 6 (index 5): the band stops. One small failed hoot in the quiet.
-    if (cur === 5){ hoot(t + 0.7, 0.06, true); return; }
-    // Instrument 1 (from scene 1): the music box.
-    var order = [0,1,2,1, 0,2,1,2];
-    for (var s2=0;s2<order.length;s2++){
-      var f = chord[order[s2]] * (s2%3===2 ? 2 : 1);
-      pluck(f, t + s2*0.29, 0.05 + Math.random()*0.015, true);
-    }
-    pluck(chord[0]/2, t, 0.045, false);
-    // Instrument 2 (scene 2 on): the low pad, the night under the tune.
-    if (cur >= 1){ pad(chord[0]/2, t, 0.035, 2.4); pad(chord[2]/2, t, 0.022, 2.4); }
-    // Instrument 3 (scene 3 on): a harp answering the box, off the beat.
-    if (cur >= 2){
-      pluck(chord[1]*2, t + 0.44, 0.035, true);
-      pluck(chord[2]*2, t + 1.16, 0.03, true);
-      pluck(chord[0]*2, t + 1.74, 0.032, true);
-    }
-    // Instrument 4 (scene 4 on): a flute line over the top.
-    if (cur >= 3){
-      flute(chord[2]*2, t + 0.2, 0.028);
-      flute(chord[1]*2, t + 1.3, 0.024);
-    }
-    // Instrument 5 (scene 5 on): bells, the fireflies made audible.
-    if (cur >= 4){
-      for (var b=0;b<6;b++){
-        pluck(chord[b%3]*4, t + Math.random()*2.1, 0.016 + Math.random()*0.012, true);
-      }
-    }
-    // Scene 7: the whole band, and she hoots — properly this time.
-    if (cur === 6){ hoot(t + 0.9, 0.075, false); pad(chord[0], t, 0.02, 2.4); }
+  function whistle(t){
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(700, t);
+    o.frequency.exponentialRampToValueAtTime(1500, t+0.22);
+    o.frequency.exponentialRampToValueAtTime(900, t+0.4);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.03, t+0.05);
+    g.gain.linearRampToValueAtTime(0, t+0.42);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+0.45);
   }
   function clunk(){
     if (!AC) return;
@@ -338,91 +317,59 @@
     g.gain.setValueAtTime(0.5, t);
     g.gain.exponentialRampToValueAtTime(0.001, t+0.14);
     o.connect(g); g.connect(master); o.start(t); o.stop(t+0.16);
-    var nlen = AC.sampleRate*0.05, nbuf = AC.createBuffer(1, nlen, AC.sampleRate), nd = nbuf.getChannelData(0);
-    for (var j=0;j<nlen;j++){ nd[j] = (Math.random()*2-1)*(1-j/nlen); }
-    var ns = AC.createBufferSource(); ns.buffer = nbuf;
-    var nf = AC.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=900; nf.Q.value=1.2;
-    var ng = AC.createGain(); ng.gain.value=0.25;
-    ns.connect(nf); nf.connect(ng); ng.connect(master); ns.start(t);
-    // a little ratchet chatter after the clunk, like a gear train settling
-    for (var r=0;r<3;r++){
-      var rt = t + 0.05 + r*0.055;
-      var rs = AC.createBufferSource(); rs.buffer = nbuf;
-      var rf = AC.createBiquadFilter(); rf.type='bandpass'; rf.frequency.value=1500 + r*300; rf.Q.value=2;
-      var rg = AC.createGain(); rg.gain.value=0.10;
-      rs.connect(rf); rf.connect(rg); rg.connect(master); rs.start(rt);
-    }
+    whistle(t+0.02);
+  }
+  // C — A7 — Dm — G7, a jaunty little progression; clarinet walks over it
+  var CH = [
+    { bass:130.81, piano:[261.63,329.63,392.00], lead:[523.25, 493.88, 523.25, 587.33] },
+    { bass:110.00, piano:[261.63,311.13,392.00], lead:[466.16, 523.25, 587.33, 523.25] },
+    { bass:146.83, piano:[293.66,349.23,440.00], lead:[587.33, 523.25, 440.00, 523.25] },
+    { bass:98.00,  piano:[246.94,293.66,392.00], lead:[493.88, 440.00, 392.00, 440.00] }
+  ];
+  function tick(){
+    if (!AC) return;
+    var t = AC.currentTime + 0.03;
+    var ch = CH[bar % 4];
+    var s8 = step % 8;
+    if (s8 === 0 || s8 === 4) bass(ch.bass, t);
+    if (s8 === 2 || s8 === 6) bass(ch.bass*1.5, t);
+    piano(ch.piano[s8 % 3], t, 0.05);
+    if (s8 % 2 === 0) piano(ch.piano[(s8+1) % 3]*2, t, 0.028);
+    if (s8 % 2 === 0) clarinet(ch.lead[s8/2], t, 0.4);
+    if (Math.random() < 0.4) bell([1567.98, 1760.00, 2093.00][Math.floor(Math.random()*3)], t + Math.random()*0.15);
+    step++;
+    if (step % 32 === 0){ bar++; if (bar % 2 === 0) hoot(t + 0.1); }
   }
 
-  /* ---------- parallax: five planes, five speeds ---------- */
-  var tx=0, ty=0, px=0, py=0;
-  function onOrient(e){
-    if (e.gamma===null || e.gamma===undefined) return;
-    tx = Math.max(-1, Math.min(1, e.gamma/20));
-    ty = Math.max(-1, Math.min(1, (e.beta-45)/20));
-  }
-  window.addEventListener('deviceorientation', onOrient);
-  window.addEventListener('mousemove', function(e){
-    tx = (e.clientX/window.innerWidth - 0.5)*1.7;
-    ty = (e.clientY/window.innerHeight - 0.5)*1.7;
-  });
-  var fg = document.getElementById('fg');
-  function frame(){
-    px += (tx-px)*0.06; py += (ty-py)*0.06;
-    if (!plateMode){
-      var lean = Math.min(1, Math.abs(px) + Math.abs(py)*0.6);
-      for (var i=0;i<N;i++){
-        var sc = sceneEls[i];
-        sc.back.style.transform = 'translate(' + (-px*5)   + 'px,' + (-py*4)   + 'px)';
-        sc.far.style.transform  = 'translate(' + (-px*13)  + 'px,' + (-py*9)   + 'px)';
-        sc.fog.style.transform  = 'translate(' + (-px*24)  + 'px,' + (-py*15)  + 'px)';
-        sc.fog.style.opacity    = (0.95 - lean*0.5).toFixed(2);
-        sc.subj.style.transform = 'translate(' + (-px*34)  + 'px,' + (-py*22)  + 'px)';
-        sc.near.style.transform = 'translate(' + (-px*58)  + 'px,' + (-py*38)  + 'px)';
-      }
-      dust.style.transform = 'translate(' + (-px*78) + 'px,' + (-py*50) + 'px)';
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-
-  /* ---------- the lever ---------- */
-  var turns = 0, gearTurns = 0;
-  function advance(){
-    if (plateMode) togglePlate();
+  /* ---------- the crank ---------- */
+  var turns = 0;
+  var gearL = document.getElementById('gearL'), gearR = document.getElementById('gearR');
+  var win = document.getElementById('window');
+  function crank(){
     startAudio();
     if (AC && AC.state === 'suspended') AC.resume();
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function'){
       DeviceOrientationEvent.requestPermission().catch(function(){});
     }
     clunk();
-    var prev = sceneEls[cur];
-    cur = (cur+1) % N; turns++; gearTurns++;
-    var next = sceneEls[cur];
-    prev.root.classList.add('leave');
-    next.root.classList.add('active','enter');
-    setTimeout(function(){ prev.root.classList.remove('active','leave'); }, 320);
-    setTimeout(function(){ next.root.classList.remove('enter'); }, 680);
-    reel.style.transform = 'rotate(' + (turns*(360/N)) + 'deg)';
-    gears[0].style.transform = 'rotate(' + (gearTurns*160) + 'deg)';
-    gears[1].style.transform = 'rotate(' + (-gearTurns*220) + 'deg)';
-    captionEl.textContent = CAPTIONS[cur];
-    countEl.textContent = 'Scene ' + (cur+1) + ' of 7';
+    turns++;
+    reel.style.transform = 'rotateX(34deg) rotate(' + (turns*(360/N_SLOTS)) + 'deg)';
+    gearL.style.transform = 'rotate(' + (turns*150) + 'deg)';
+    gearR.style.transform = 'rotate(' + (-turns*210) + 'deg)';
+    win.classList.remove('push'); void win.offsetWidth; win.classList.add('push');
   }
-  document.getElementById('lever').addEventListener('click', advance);
-  document.getElementById('window').addEventListener('click', function(){ if(!plateMode) advance(); });
+  document.getElementById('lever').addEventListener('click', crank);
+  win.addEventListener('click', function(){ if(!plateMode) crank(); });
   window.addEventListener('keydown', function(e){
-    if (e.key===' ' || e.key==='ArrowRight'){ e.preventDefault(); advance(); }
+    if (e.key===' ' || e.key==='ArrowRight'){ e.preventDefault(); crank(); }
   });
 
-  /* ---------- whole plate ---------- */
   var plateBtn = document.getElementById('platebtn');
-  function togglePlate(){
+  plateBtn.addEventListener('click', function(){
     plateMode = !plateMode;
     machine.classList.toggle('plate', plateMode);
     plateBtn.textContent = plateMode ? 'Back in the viewer' : 'Inspect the whole plate';
-  }
-  plateBtn.addEventListener('click', togglePlate);
+  });
 })();
 </script>
 </body>
