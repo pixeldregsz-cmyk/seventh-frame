@@ -55,28 +55,29 @@
   header p{ margin:5px 0 12px; color:var(--dim); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; }
 
   /* ---------- the window ---------- */
-  #window{ position:relative; width:100%; aspect-ratio:394/804; overflow:hidden; border-radius:16px;
+  #window{ position:relative; width:100%; aspect-ratio:640/880; overflow:hidden; border-radius:16px;
     background:#020604; z-index:2;
     box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708,
       inset 0 0 44px rgba(0,0,0,.55); }
   .scene{ position:absolute; inset:0; opacity:0; pointer-events:none; }
   .scene.active{ opacity:1; }
-  .scene .back{ position:absolute; inset:-13%; background-size:cover; background-position:center; will-change:transform; }
-  .scene .shadow{ position:absolute; inset:-5%; background-size:cover; background-position:center;
-    filter:brightness(0) blur(7px); opacity:.5; will-change:transform; }
-  .scene .mid{ position:absolute; inset:-5%; background-size:cover; background-position:center; will-change:transform; }
-  .scene .glow{ position:absolute; inset:-10%; pointer-events:none; mix-blend-mode:screen; will-change:transform;
-    background:radial-gradient(ellipse 62% 42% at 50% 30%, rgba(255,196,96,.20), rgba(255,196,96,0) 62%); }
-  .scene .near{ position:absolute; inset:-8%; background-size:cover; background-position:center;
-    filter:blur(.7px); will-change:transform; }
+  .scene .back{ position:absolute; inset:-6%; background-size:cover; background-position:center; will-change:transform; }
+  .scene .far{ position:absolute; inset:-7%; background-size:cover; background-position:center; will-change:transform; }
+  .scene .fog{ position:absolute; inset:-9%; background-size:cover; background-position:center;
+    will-change:transform,opacity; animation:fogdrift 9s ease-in-out infinite alternate; }
+  @keyframes fogdrift{ from{ background-position:44% 50%; } to{ background-position:56% 50%; } }
+  .scene .subj{ position:absolute; inset:-6%; background-size:cover; background-position:center; will-change:transform;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
+  .scene .near{ position:absolute; inset:-9%; background-size:cover; background-position:center;
+    filter:blur(.8px); will-change:transform; }
+  .scene .plate{ position:absolute; inset:0; background-size:cover; background-position:center; display:none; }
   .scene.enter{ animation:swing .62s cubic-bezier(.2,1.4,.3,1) both; }
   .scene.leave{ animation:out .3s ease-in both; }
   @keyframes swing{ 0%{ transform:translateX(46%) rotate(2.2deg); filter:blur(5px); opacity:.4;}
     70%{ transform:translateX(-2.5%) rotate(-.5deg); filter:blur(0); opacity:1;}
     100%{ transform:translateX(0) rotate(0); opacity:1;} }
   @keyframes out{ to{ transform:translateX(-38%) rotate(-2deg); filter:blur(5px); opacity:0;} }
-  #fg{ position:absolute; inset:-11%; background:url(scenes/fg.png) center/cover no-repeat;
-    pointer-events:none; will-change:transform; z-index:5; }
+  #fg{ display:none; }
   #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:6; }
   .mote{ position:absolute; border-radius:50%;
     background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
@@ -84,9 +85,9 @@
   @keyframes drift{ from{ transform:translateY(12px);} to{ transform:translateY(-46px);} }
 
   /* whole-plate mode: the painting flat and entire, nothing hidden */
-  #machine.plate .scene .back, #machine.plate .scene .near, #machine.plate .scene .glow,
-  #machine.plate .scene .shadow, #machine.plate #fg, #machine.plate #dust{ display:none; }
-  #machine.plate .scene .mid{ inset:0 !important; transform:none !important; }
+  #machine.plate .scene .back, #machine.plate .scene .far, #machine.plate .scene .fog,
+  #machine.plate .scene .subj, #machine.plate .scene .near, #machine.plate #fg, #machine.plate #dust{ display:none; }
+  #machine.plate .scene .plate{ display:block; }
 
   /* ---------- nameplate, caption, controls ---------- */
   #plate-name{ margin:16px auto 0; width:fit-content; max-width:92%; text-align:center;
@@ -133,28 +134,28 @@
     <div id="dust"></div>
   </div>
 
-  <div id="plate-name">Reel No. 1 — The Swamp</div>
-  <div id="caption">The swamp, before anything happens.</div>
+  <div id="plate-name">Reel No. 2 — First Hoot</div>
+  <div id="caption">Dusk, and the log is empty.</div>
 
   <div id="controls">
     <button id="platebtn" type="button">Inspect the whole plate</button>
     <button id="lever" type="button">Lever</button>
   </div>
   <div id="count">Scene 1 of 7</div>
-  <p id="hint">Pull the lever to turn the reel. Tilt your phone — or move your mouse — and the planes of the picture separate: the far shore crawls, the near moss rushes. The first pull also wakes the music box.</p>
+  <p id="hint">Pull the lever to turn the reel. Every scene is six separate plates — sky, far trees, fog, the little owl, near trees, and the drifting dust — and tilting your phone slides them against each other. Lean hard and the fog thins, like you're leaning through it. Each scene also adds an instrument to the music. Listen for what the sixth scene takes away.</p>
 </div>
 
 <script>
 (function(){
   "use strict";
   var CAPTIONS = [
-    "The swamp, before anything happens.",
-    "Something moves below.",
-    "It has eyes.",
-    "The tenant.",
-    "The rising.",
-    "The heron takes the moon.",
-    "He knew you were watching."
+    "Dusk, and the log is empty.",
+    "The moon takes its seat.",
+    "One small light says hello.",
+    "She has never seen a firefly before.",
+    "The whole family comes to watch.",
+    "Her first hoot scares the lights away.",
+    "Her second one brings them all home."
   ];
   var CHORDS = [
     [220.00, 261.63, 329.63],
@@ -168,33 +169,32 @@
   var N = 7, cur = 0, started = false, plateMode = false;
   var scenesEl = document.getElementById('scenes');
   var sceneEls = [];
+  function layer(cls, url){
+    var d = document.createElement('div');
+    d.className = cls;
+    d.style.backgroundImage = 'url(' + url + ')';
+    return d;
+  }
   for (var i=0;i<N;i++){
     var s = document.createElement('div');
     s.className = 'scene' + (i===0 ? ' active' : '');
-    var back = document.createElement('div');
-    back.className = 'back';
-    back.style.backgroundImage = 'url(scenes/scene' + (i+1) + '-back.jpg)';
-    var shadow = document.createElement('div');
-    shadow.className = 'shadow';
-    shadow.style.backgroundImage = 'url(scenes/scene' + (i+1) + '.jpg)';
-    var mid = document.createElement('div');
-    mid.className = 'mid';
-    mid.style.backgroundImage = 'url(scenes/scene' + (i+1) + '.jpg)';
-    var glow = document.createElement('div');
-    glow.className = 'glow';
-    var near = document.createElement('div');
-    near.className = 'near';
-    near.style.backgroundImage = 'url(scenes/scene' + (i+1) + '-near.png)';
-    s.appendChild(back); s.appendChild(shadow); s.appendChild(mid); s.appendChild(glow); s.appendChild(near);
+    var back = layer('back', 'c2/back' + (i+1) + '.jpg');
+    var far  = layer('far',  'c2/far'  + (i+1) + '.png');
+    var fog  = layer('fog',  'c2/fog'  + (i+1) + '.png');
+    var subj = layer('subj', 'c2/subj' + (i+1) + '.png');
+    var near = layer('near', 'c2/near' + (i+1) + '.png');
+    var plate = layer('plate', 'c2/plate' + (i+1) + '.jpg');
+    s.appendChild(back); s.appendChild(far); s.appendChild(fog);
+    s.appendChild(subj); s.appendChild(near); s.appendChild(plate);
     scenesEl.appendChild(s);
-    sceneEls.push({root:s, back:back, shadow:shadow, mid:mid, glow:glow, near:near});
+    sceneEls.push({root:s, back:back, far:far, fog:fog, subj:subj, near:near});
   }
   // reel disc thumbnails
   var reel = document.getElementById('reel');
   for (var k=0;k<N;k++){
     var th = document.createElement('div');
     th.className = 'thumb';
-    th.style.backgroundImage = 'url(scenes/scene' + (k+1) + '.jpg)';
+    th.style.backgroundImage = 'url(c2/plate' + (k+1) + '.jpg)';
     var ang = (k/N)*360;
     th.style.transform = 'rotate(' + ang + 'deg) translateY(-72px)';
     reel.appendChild(th);
@@ -256,17 +256,78 @@
     o.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
     o.start(t); o2.start(t); o.stop(t+2.4); o2.stop(t+2.4);
   }
+  function pad(freq, t, vol, dur){
+    var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+    o.type='triangle'; o.frequency.value=freq;
+    o2.type='triangle'; o2.frequency.value=freq*1.005;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t+0.5);
+    g.gain.setValueAtTime(vol, t+dur-0.5);
+    g.gain.linearRampToValueAtTime(0, t+dur);
+    o.connect(g); o2.connect(g); g.connect(master);
+    o.start(t); o2.start(t); o.stop(t+dur); o2.stop(t+dur);
+  }
+  function flute(freq, t, vol){
+    var o = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+    o.type='sine'; o.frequency.value=freq;
+    lfo.frequency.value=5.2; lg.gain.value=freq*0.006;
+    lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t+0.12);
+    g.gain.exponentialRampToValueAtTime(0.0001, t+1.1);
+    o.connect(g); g.connect(master);
+    o.start(t); lfo.start(t); o.stop(t+1.2); lfo.stop(t+1.2);
+  }
+  function hoot(t, vol, sad){
+    // two falling tones: hoo-hoo. The sad one is shorter and flatter.
+    var notes = sad ? [[330,0]] : [[392,0],[330,0.34]];
+    for (var h=0; h<notes.length; h++){
+      var f = notes[h][0], st = t + notes[h][1];
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type='sine';
+      o.frequency.setValueAtTime(f*1.08, st);
+      o.frequency.exponentialRampToValueAtTime(f*0.94, st + (sad?0.28:0.3));
+      g.gain.setValueAtTime(0, st);
+      g.gain.linearRampToValueAtTime(vol, st+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + (sad?0.3:0.34));
+      o.connect(g); g.connect(master);
+      o.start(st); o.stop(st+0.4);
+    }
+  }
   function schedule(){
     if (!AC) return;
     var t = AC.currentTime + 0.06;
     var chord = CHORDS[cur];
-    if (cur === 6){ pluck(chord[0], t, 0.10, false); return; }
+    // Scene 6 (index 5): the band stops. One small failed hoot in the quiet.
+    if (cur === 5){ hoot(t + 0.7, 0.06, true); return; }
+    // Instrument 1 (from scene 1): the music box.
     var order = [0,1,2,1, 0,2,1,2];
     for (var s2=0;s2<order.length;s2++){
       var f = chord[order[s2]] * (s2%3===2 ? 2 : 1);
-      pluck(f, t + s2*0.29, 0.055 + Math.random()*0.02, true);
+      pluck(f, t + s2*0.29, 0.05 + Math.random()*0.015, true);
     }
-    pluck(chord[0]/2, t, 0.05, false);
+    pluck(chord[0]/2, t, 0.045, false);
+    // Instrument 2 (scene 2 on): the low pad, the night under the tune.
+    if (cur >= 1){ pad(chord[0]/2, t, 0.035, 2.4); pad(chord[2]/2, t, 0.022, 2.4); }
+    // Instrument 3 (scene 3 on): a harp answering the box, off the beat.
+    if (cur >= 2){
+      pluck(chord[1]*2, t + 0.44, 0.035, true);
+      pluck(chord[2]*2, t + 1.16, 0.03, true);
+      pluck(chord[0]*2, t + 1.74, 0.032, true);
+    }
+    // Instrument 4 (scene 4 on): a flute line over the top.
+    if (cur >= 3){
+      flute(chord[2]*2, t + 0.2, 0.028);
+      flute(chord[1]*2, t + 1.3, 0.024);
+    }
+    // Instrument 5 (scene 5 on): bells, the fireflies made audible.
+    if (cur >= 4){
+      for (var b=0;b<6;b++){
+        pluck(chord[b%3]*4, t + Math.random()*2.1, 0.016 + Math.random()*0.012, true);
+      }
+    }
+    // Scene 7: the whole band, and she hoots — properly this time.
+    if (cur === 6){ hoot(t + 0.9, 0.075, false); pad(chord[0], t, 0.02, 2.4); }
   }
   function clunk(){
     if (!AC) return;
@@ -309,16 +370,17 @@
   function frame(){
     px += (tx-px)*0.06; py += (ty-py)*0.06;
     if (!plateMode){
+      var lean = Math.min(1, Math.abs(px) + Math.abs(py)*0.6);
       for (var i=0;i<N;i++){
         var sc = sceneEls[i];
-        sc.back.style.transform   = 'translate(' + (-px*7)  + 'px,' + (-py*5)  + 'px)';
-        sc.shadow.style.transform = 'translate(' + (-px*20 + px*9) + 'px,' + (-py*14 + 7 + py*6) + 'px)';
-        sc.mid.style.transform    = 'translate(' + (-px*20) + 'px,' + (-py*14) + 'px)';
-        sc.glow.style.transform   = 'translate(' + (px*10)  + 'px,' + (py*7)   + 'px)';
-        sc.near.style.transform   = 'translate(' + (-px*44) + 'px,' + (-py*30) + 'px)';
+        sc.back.style.transform = 'translate(' + (-px*5)   + 'px,' + (-py*4)   + 'px)';
+        sc.far.style.transform  = 'translate(' + (-px*13)  + 'px,' + (-py*9)   + 'px)';
+        sc.fog.style.transform  = 'translate(' + (-px*24)  + 'px,' + (-py*15)  + 'px)';
+        sc.fog.style.opacity    = (0.95 - lean*0.5).toFixed(2);
+        sc.subj.style.transform = 'translate(' + (-px*34)  + 'px,' + (-py*22)  + 'px)';
+        sc.near.style.transform = 'translate(' + (-px*58)  + 'px,' + (-py*38)  + 'px)';
       }
-      fg.style.transform = 'translate(' + (-px*66) + 'px,' + (-py*42) + 'px)';
-      dust.style.transform = 'translate(' + (-px*82) + 'px,' + (-py*52) + 'px)';
+      dust.style.transform = 'translate(' + (-px*78) + 'px,' + (-py*50) + 'px)';
     }
     requestAnimationFrame(frame);
   }
