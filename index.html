@@ -212,17 +212,17 @@
     { f:'gloveR.webp',       fx:21, cls:'swayR' },
     { f:'head.webp',         fx:21, cls:'bob' },
     { f:'tuft.webp',         fx:22, cls:'bob' },
-    { f:'eyeL.webp',         fx:23 },
-    { f:'eyeR.webp',         fx:23 },
+    { f:'eyeL.webp',         fx:22 },
+    { f:'eyeR.webp',         fx:22 },
     { f:'beak.webp',         fx:24 },
     { f:'bugs_front_glow.webp', fx:25 },
     { f:'bugs_front1.webp',  fx:25 },
     { f:'bugs_front2.webp',  fx:26 },
-    { f:'nearTop.webp',      fx:29 },
-    { f:'nearL.webp',        fx:30 },
-    { f:'nearR.webp',        fx:30 },
-    { f:'nearBottom.webp',   fx:29 },
-    { f:'grass.webp',        fx:33 },
+    { f:'nearTop.webp',      fx:21 },
+    { f:'nearL.webp',        fx:22 },
+    { f:'nearR.webp',        fx:22 },
+    { f:'nearBottom.webp',   fx:21 },
+    { f:'grass.webp',        fx:22 },
     { f:'scratches.webp',    fx:0, cls:'weave' },
     { f:'vignette.webp',     fx:0 }
   ];
@@ -240,7 +240,7 @@
     inner.style.backgroundImage = 'url(m50w/' + s.f + ')';
     wrap.appendChild(inner);
     stack.appendChild(wrap);
-    layers.push({ el: wrap, fx: s.fx, fy: Math.round(s.fx*0.68), fog: !!s.fog, inner: inner, sx: 0, sy: 0, rate: 0.09 + (s.fx/33)*0.13 });
+    layers.push({ el: wrap, fx: s.fx, fy: Math.round(s.fx*0.68), fog: !!s.fog, inner: inner, sx: 0, sy: 0, rate: 0.09 + (s.fx/26)*0.13 });
   });
   var fogInner = null;
   layers.forEach(function(L){ if (L.fog) fogInner = L.inner; });
@@ -314,6 +314,8 @@
     depthVal.textContent = DEPTH < 0.9 ? 'Calm' : (DEPTH < 1.7 ? 'Steady' : (DEPTH < 2.7 ? 'Full' : 'Wild'));
   });
   function frame(now){
+    tx = Math.max(-0.8, Math.min(0.8, tx));
+    ty = Math.max(-0.8, Math.min(0.8, ty));
     if (!dragging && performance.now() - lastInput > 3500){
       // attract sway: if nobody is steering, the stand rocks the plates itself so the depth shows
       tx = Math.sin(now/2300)*0.5;
