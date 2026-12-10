@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seventh Frame — Master Scene: The Spiral</title>
+<title>Seventh Frame — First Hoot, 1932</title>
 <style>
   :root{
     --brass:#b08d57; --brass-hi:#e6c887; --brass-lo:#6e5327;
@@ -26,36 +26,28 @@
     box-shadow:inset 0 -1px 2px rgba(0,0,0,.7), 0 1px 2px rgba(0,0,0,.8); }
   .rivet.tl{ top:12px; left:12px; } .rivet.tr{ top:12px; right:12px; }
   .rivet.bl{ bottom:12px; left:12px; } .rivet.br{ bottom:12px; right:12px; }
-
-  /* real gear photographs, keyed and dropped onto the walnut */
   .gearimg{ position:absolute; z-index:3; pointer-events:none;
     filter:drop-shadow(0 4px 5px rgba(0,0,0,.75)) drop-shadow(0 0 1px rgba(0,0,0,.6));
     transition:transform 1s cubic-bezier(.3,1.15,.3,1); }
   #gearL{ width:50px; height:50px; top:96px; left:14px; }
   #gearR{ width:38px; height:38px; top:104px; right:14px; }
 
-  /* the reel disc: tilted like a physical disc slotted into the machine */
   #reelwrap{ position:absolute; top:-104px; left:50%; width:196px; height:196px; z-index:1;
     transform:translateX(-50%); perspective:520px; pointer-events:none; }
   #reelshade{ position:absolute; left:50%; bottom:-16px; width:190px; height:30px; transform:translateX(-50%);
     background:radial-gradient(ellipse at center, rgba(0,0,0,.65), rgba(0,0,0,0) 70%); }
   #reel{ position:absolute; inset:0; border-radius:50%;
-    transform:rotateX(34deg);
-    transform-style:preserve-3d;
+    transform:rotateX(34deg); transform-style:preserve-3d;
     background:
       radial-gradient(circle at 50% 50%, #d8c49a 0 12%, #8a6f42 13% 16%, rgba(0,0,0,0) 17%),
       radial-gradient(circle at 42% 36%, #f4e9cb 0 55%, #d9c491 74%, #a5854f 90%, #6e5327 100%);
-    box-shadow:
-      inset 0 -14px 26px rgba(90,64,20,.55),
-      inset 0 10px 18px rgba(255,250,230,.55),
-      inset 0 0 0 3px rgba(110,83,39,.85),
-      inset 0 0 44px rgba(110,83,39,.4),
-      0 18px 30px rgba(0,0,0,.55);
+    box-shadow: inset 0 -14px 26px rgba(90,64,20,.55), inset 0 10px 18px rgba(255,250,230,.55),
+      inset 0 0 0 3px rgba(110,83,39,.85), inset 0 0 44px rgba(110,83,39,.4), 0 18px 30px rgba(0,0,0,.55);
     transition:transform .8s cubic-bezier(.25,1.35,.3,1); }
   #reel .thumb{ position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px;
     border-radius:50%; background:#241a10 center/cover no-repeat;
     box-shadow:inset 0 0 0 3px rgba(110,83,39,.95), inset 0 0 10px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.4); }
-  #reel .thumb.full{ background-image:url(m30/plate.jpg); }
+  #reel .thumb.full{ background-image:url(m31/plate.jpg); }
   #reel .hub{ position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%;
     background:radial-gradient(circle at 38% 30%, #f0d79c, var(--brass) 52%, var(--brass-lo));
     box-shadow:inset 0 -3px 6px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,246,214,.7), 0 2px 5px rgba(0,0,0,.5); }
@@ -69,31 +61,32 @@
 
   #window{ position:relative; width:100%; aspect-ratio:675/1200; overflow:hidden; border-radius:16px;
     background:#060a12; z-index:2;
-    box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708,
-      inset 0 0 44px rgba(0,0,0,.5); }
-  .L{ position:absolute; background-size:cover; background-position:center; will-change:transform; }
-  #Lbg{ inset:-4%; } #Lfar{ inset:-6%; } #Lmid{ inset:-7%; }
-  #Lfog{ inset:-9%; animation:fogdrift 9s ease-in-out infinite alternate; }
-  @keyframes fogdrift{ from{ background-position:44% 50%; } to{ background-position:56% 50%; } }
-  #Lsubj{ inset:-6%; filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)); }
-  #Lnear{ inset:-10%; filter:blur(.8px); }
-  #Lplate{ inset:0; display:none; }
-  #machine.plate #Lbg, #machine.plate #Lfar, #machine.plate #Lmid, #machine.plate #Lfog,
-  #machine.plate #Lsubj, #machine.plate #Lnear, #machine.plate #dust{ display:none; }
-  #machine.plate #Lplate{ display:block; }
-  #stack{ position:absolute; inset:0; filter:sepia(.22) contrast(1.03); animation:weave .38s steps(2) infinite; }
+    box-shadow:0 0 0 3px #0a0603, 0 0 0 6px var(--brass-lo), 0 0 0 8px #241708, inset 0 0 44px rgba(0,0,0,.5); }
+  #stack{ position:absolute; inset:0; filter:sepia(.16) contrast(1.03); animation:weave .38s steps(2) infinite; }
   @keyframes weave{ 0%{ transform:translate(0,0);} 25%{ transform:translate(.9px,-.7px);} 50%{ transform:translate(-.8px,.6px);} 75%{ transform:translate(.6px,.9px);} 100%{ transform:translate(0,0);} }
-  #grain{ position:absolute; inset:-60px; z-index:7; pointer-events:none; opacity:.08;
-    background-image:url(m30/grain.jpg); background-size:280px; animation:grainflick .3s steps(3) infinite; }
-  @keyframes grainflick{ 0%{ background-position:0 0;} 33%{ background-position:60px 30px;} 66%{ background-position:-40px 70px;} 100%{ background-position:0 0;} }
+  .L{ position:absolute; will-change:transform; }
+  .L .in{ position:absolute; background-size:cover; background-position:center; }
+  #Lplate{ position:absolute; inset:0; background-size:cover; background-position:center; display:none; }
   #machine.plate #stack, #machine.plate #grain{ display:none; }
-  #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:6; }
+  #machine.plate #Lplate{ display:block; }
+  .bob{ animation:bob 3.4s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(3px);} }
+  .swayL{ animation:swayL 4.6s ease-in-out infinite; transform-origin:38% 70%; }
+  @keyframes swayL{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(.8deg);} }
+  .swayR{ animation:swayR 4.6s ease-in-out infinite; transform-origin:62% 70%; }
+  @keyframes swayR{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(-.8deg);} }
+  .fogdrift{ animation:fogdrift 9s ease-in-out infinite alternate; }
+  @keyframes fogdrift{ from{ background-position:44% 50%; } to{ background-position:56% 50%; } }
+  #grain{ position:absolute; inset:-60px; z-index:40; pointer-events:none; opacity:.08;
+    background-image:url(m31/grain.jpg); background-size:280px; animation:grainflick .3s steps(3) infinite; }
+  @keyframes grainflick{ 0%{ background-position:0 0;} 33%{ background-position:60px 30px;} 66%{ background-position:-40px 70px;} 100%{ background-position:0 0;} }
+  #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:35; }
   .mote{ position:absolute; border-radius:50%;
-    background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
+    background:radial-gradient(circle, rgba(255,240,200,.95), rgba(255,240,200,0) 70%);
     animation:drift linear infinite; }
   @keyframes drift{ from{ transform:translateY(12px);} to{ transform:translateY(-52px);} }
   .push{ animation:pushin .9s cubic-bezier(.25,1.2,.3,1); }
-  @keyframes pushin{ 0%{ transform:scale(1);} 35%{ transform:scale(1.035);} 100%{ transform:scale(1);} }
+  @keyframes pushin{ 0%{ transform:scale(1);} 35%{ transform:scale(1.03);} 100%{ transform:scale(1);} }
 
   #plate-name{ margin:16px auto 0; width:fit-content; max-width:94%; text-align:center;
     padding:7px 16px 8px; border-radius:6px; color:#2e2008;
@@ -135,28 +128,21 @@
   </header>
   <div id="slot"></div>
 
-  <div id="window" aria-label="Master scene viewer">
-    <div id="stack">
-      <div class="L" id="Lbg"   style="background-image:url(m30/bg.jpg)"></div>
-      <div class="L" id="Lfar"  style="background-image:url(m30/far.png)"></div>
-      <div class="L" id="Lmid"  style="background-image:url(m30/mid.png)"></div>
-      <div class="L" id="Lfog"  style="background-image:url(m30/fog.png)"></div>
-      <div class="L" id="Lsubj" style="background-image:url(m30/subj.png)"></div>
-      <div class="L" id="Lnear" style="background-image:url(m30/near.png)"></div>
-      <div id="dust"></div>
-    </div>
+  <div id="window" aria-label="1932 layered cartoon viewer">
+    <div id="stack"></div>
+    <div id="dust"></div>
     <div id="grain"></div>
-    <div class="L" id="Lplate" style="background-image:url(m30/plate.jpg)"></div>
+    <div id="Lplate" style="background-image:url(m31/plate.jpg)"></div>
   </div>
 
-  <div id="plate-name">First Hoot — 1932 Master Scene</div>
-  <div id="caption">The Spiral, shot the way they shot them in 1932 — ink, wash, and circles.</div>
+  <div id="plate-name">First Hoot — 1932, Nineteen Layers</div>
+  <div id="caption">The Spiral, taken apart into nineteen plates — and the owl himself in ten pieces.</div>
 
   <div id="controls">
     <button id="platebtn" type="button">Inspect the whole plate</button>
     <button id="lever" type="button">Crank</button>
   </div>
-  <p id="hint">Tilt your phone and the eight plates slide against each other — painted sky, far shore, the blue tree row, the fog, the owl, the near trunks, the dust. Crank the lever and the gears turn, the disc steps, and the little orchestra plays the scene. If this one lands, the other six get shot exactly this way: every plate its own picture, nothing sliced from a strip.</p>
+  <p id="hint">Nineteen plates, back to front: the sky with its amber moon, the ink hills, the far shore, the middle trees, the fog, the far fireflies, his left leg, his right leg, the log, his body, his left arm, his right arm, his head, his beak, the near fireflies, the left trees, the right trees, the dust, and the film grain over everything. Tilt the phone — the beak rides furthest, the sky barely moves, and his head bobs and his arms sway on their own pins, the way a cut-out puppet moves on a multiplane stand.</p>
 </div>
 
 <script>
@@ -171,6 +157,45 @@
     th.style.transform = 'rotate(' + ang + 'deg) translateY(-70px)';
     reel.appendChild(th);
   }
+
+  /* ---------- the nineteen plates ---------- */
+  var SPEC = [
+    { f:'sky.jpg',       fx:3,  fy:2,  over:-4 },
+    { f:'hills.png',     fx:7,  fy:5,  over:-5 },
+    { f:'far.png',       fx:11, fy:7,  over:-6 },
+    { f:'mid.png',       fx:16, fy:11, over:-7 },
+    { f:'fog.png',       fx:22, fy:14, over:-9, cls:'fogdrift', fog:true },
+    { f:'bugs_back.png', fx:26, fy:17, over:-6 },
+    { f:'legL.png',      fx:30, fy:20, over:-5 },
+    { f:'legR.png',      fx:30, fy:20, over:-5 },
+    { f:'log.png',       fx:31, fy:20, over:-5 },
+    { f:'body.png',      fx:33, fy:22, over:-5 },
+    { f:'armL.png',      fx:37, fy:24, over:-5, cls:'swayL' },
+    { f:'armR.png',      fx:37, fy:24, over:-5, cls:'swayR' },
+    { f:'head.png',      fx:41, fy:27, over:-5, cls:'bob' },
+    { f:'beak.png',      fx:44, fy:29, over:-5 },
+    { f:'bugs_front.png',fx:47, fy:31, over:-6 },
+    { f:'nearL.png',     fx:60, fy:39, over:-10 },
+    { f:'nearR.png',     fx:60, fy:39, over:-10 }
+  ];
+  var stack = document.getElementById('stack');
+  var layers = [];
+  SPEC.forEach(function(s, i){
+    var wrap = document.createElement('div');
+    wrap.className = 'L';
+    wrap.style.inset = s.over + '%';
+    wrap.style.zIndex = i + 1;
+    var inner = document.createElement('div');
+    inner.className = 'in' + (s.cls ? ' ' + s.cls : '');
+    inner.style.inset = '0';
+    inner.style.backgroundImage = 'url(m31/' + s.f + ')';
+    wrap.appendChild(inner);
+    stack.appendChild(wrap);
+    layers.push({ el: wrap, fx: s.fx, fy: s.fy, fog: !!s.fog, inner: inner });
+  });
+  var fogInner = null;
+  layers.forEach(function(L){ if (L.fog) fogInner = L.inner; });
+
   var dust = document.getElementById('dust');
   for (var d=0; d<18; d++){
     var m = document.createElement('div');
@@ -187,15 +212,7 @@
   var machine = document.getElementById('machine');
   var plateMode = false;
 
-  /* ---------- parallax: eight plates, eight speeds ---------- */
-  var layers = [
-    { el: document.getElementById('Lbg'),   fx: 4,  fy: 3  },
-    { el: document.getElementById('Lfar'),  fx: 10, fy: 7  },
-    { el: document.getElementById('Lmid'),  fx: 18, fy: 12 },
-    { el: document.getElementById('Lfog'),  fx: 27, fy: 17 },
-    { el: document.getElementById('Lsubj'), fx: 38, fy: 25 },
-    { el: document.getElementById('Lnear'), fx: 62, fy: 40 }
-  ];
+  /* ---------- parallax ---------- */
   var tx=0, ty=0, px=0, py=0;
   window.addEventListener('deviceorientation', function(e){
     if (e.gamma===null || e.gamma===undefined) return;
@@ -214,14 +231,14 @@
         var L = layers[i];
         L.el.style.transform = 'translate(' + (-px*L.fx) + 'px,' + (-py*L.fy) + 'px)';
       }
-      document.getElementById('Lfog').style.opacity = (0.95 - lean*0.5).toFixed(2);
+      if (fogInner) fogInner.style.opacity = (0.95 - lean*0.5).toFixed(2);
       dust.style.transform = 'translate(' + (-px*84) + 'px,' + (-py*54) + 'px)';
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  /* ---------- the little orchestra: a 1930s cartoon miniature ---------- */
+  /* ---------- the little orchestra ---------- */
   var AC=null, master=null, started=false, stepTimer=null, step=0, bar=0;
   function impulse(dur, decay){
     var rate = AC.sampleRate, len = rate*dur;
@@ -242,11 +259,10 @@
       var hiss = AC.createBufferSource(); hiss.buffer=hb; hiss.loop=true;
       var hg = AC.createGain(); hg.gain.value=0.012;
       hiss.connect(hg); hg.connect(AC.destination); hiss.start();
-      stepTimer = setInterval(tick, 214); // ~140bpm eighth notes
+      stepTimer = setInterval(tick, 214);
     }catch(e){ /* no audio; the scene still turns */ }
   }
   function piano(freq, t, vol){
-    // honky-tonk: two slightly detuned voices, fast decay
     [0, 4].forEach(function(cents){
       var o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
       o.type='triangle'; o.frequency.value=freq; o.detune.value=cents;
@@ -328,7 +344,6 @@
     o.connect(g); g.connect(master); o.start(t); o.stop(t+0.16);
     whistle(t+0.02);
   }
-  // C — A7 — Dm — G7, a jaunty little progression; clarinet walks over it
   var CH = [
     { bass:130.81, piano:[261.63,329.63,392.00], lead:[523.25, 493.88, 523.25, 587.33] },
     { bass:110.00, piano:[261.63,311.13,392.00], lead:[466.16, 523.25, 587.33, 523.25] },
