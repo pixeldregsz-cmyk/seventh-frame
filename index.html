@@ -31,8 +31,8 @@
   .gearimg{ position:absolute; z-index:3; pointer-events:none;
     filter:drop-shadow(0 4px 5px rgba(0,0,0,.75)) drop-shadow(0 0 1px rgba(0,0,0,.6));
     transition:transform 1s cubic-bezier(.3,1.15,.3,1); }
-  #gearL{ width:64px; height:64px; top:16px; left:30px; }
-  #gearR{ width:46px; height:46px; top:24px; right:34px; }
+  #gearL{ width:50px; height:50px; top:96px; left:14px; }
+  #gearR{ width:38px; height:38px; top:104px; right:14px; }
 
   /* the reel disc: tilted like a physical disc slotted into the machine */
   #reelwrap{ position:absolute; top:-104px; left:50%; width:196px; height:196px; z-index:1;
@@ -52,10 +52,10 @@
       inset 0 0 44px rgba(110,83,39,.4),
       0 18px 30px rgba(0,0,0,.55);
     transition:transform .8s cubic-bezier(.25,1.35,.3,1); }
-  #reel .thumb{ position:absolute; left:50%; top:50%; width:42px; height:56px; margin:-28px 0 0 -21px;
-    border-radius:5px; background:#241a10 center/cover no-repeat;
-    box-shadow:inset 0 0 0 2px rgba(60,44,18,.9), inset 0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4); }
-  #reel .thumb.full{ background-image:url(m/plate.jpg); }
+  #reel .thumb{ position:absolute; left:50%; top:50%; width:44px; height:44px; margin:-22px 0 0 -22px;
+    border-radius:50%; background:#241a10 center/cover no-repeat;
+    box-shadow:inset 0 0 0 3px rgba(110,83,39,.95), inset 0 0 10px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.4); }
+  #reel .thumb.full{ background-image:url(m30/plate.jpg); }
   #reel .hub{ position:absolute; left:50%; top:50%; width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50%;
     background:radial-gradient(circle at 38% 30%, #f0d79c, var(--brass) 52%, var(--brass-lo));
     box-shadow:inset 0 -3px 6px rgba(0,0,0,.55), inset 0 2px 3px rgba(255,246,214,.7), 0 2px 5px rgba(0,0,0,.5); }
@@ -81,6 +81,12 @@
   #machine.plate #Lbg, #machine.plate #Lfar, #machine.plate #Lmid, #machine.plate #Lfog,
   #machine.plate #Lsubj, #machine.plate #Lnear, #machine.plate #dust{ display:none; }
   #machine.plate #Lplate{ display:block; }
+  #stack{ position:absolute; inset:0; filter:sepia(.22) contrast(1.03); animation:weave .38s steps(2) infinite; }
+  @keyframes weave{ 0%{ transform:translate(0,0);} 25%{ transform:translate(.9px,-.7px);} 50%{ transform:translate(-.8px,.6px);} 75%{ transform:translate(.6px,.9px);} 100%{ transform:translate(0,0);} }
+  #grain{ position:absolute; inset:-60px; z-index:7; pointer-events:none; opacity:.08;
+    background-image:url(m30/grain.jpg); background-size:280px; animation:grainflick .3s steps(3) infinite; }
+  @keyframes grainflick{ 0%{ background-position:0 0;} 33%{ background-position:60px 30px;} 66%{ background-position:-40px 70px;} 100%{ background-position:0 0;} }
+  #machine.plate #stack, #machine.plate #grain{ display:none; }
   #dust{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:6; }
   .mote{ position:absolute; border-radius:50%;
     background:radial-gradient(circle, rgba(255,214,130,.95), rgba(255,214,130,0) 70%);
@@ -130,18 +136,21 @@
   <div id="slot"></div>
 
   <div id="window" aria-label="Master scene viewer">
-    <div class="L" id="Lbg"   style="background-image:url(m/bg.jpg)"></div>
-    <div class="L" id="Lfar"  style="background-image:url(m/far.png)"></div>
-    <div class="L" id="Lmid"  style="background-image:url(m/mid.png)"></div>
-    <div class="L" id="Lfog"  style="background-image:url(m/fog.png)"></div>
-    <div class="L" id="Lsubj" style="background-image:url(m/subj.png)"></div>
-    <div class="L" id="Lnear" style="background-image:url(m/near.png)"></div>
-    <div class="L" id="Lplate" style="background-image:url(m/plate.jpg)"></div>
-    <div id="dust"></div>
+    <div id="stack">
+      <div class="L" id="Lbg"   style="background-image:url(m30/bg.jpg)"></div>
+      <div class="L" id="Lfar"  style="background-image:url(m30/far.png)"></div>
+      <div class="L" id="Lmid"  style="background-image:url(m30/mid.png)"></div>
+      <div class="L" id="Lfog"  style="background-image:url(m30/fog.png)"></div>
+      <div class="L" id="Lsubj" style="background-image:url(m30/subj.png)"></div>
+      <div class="L" id="Lnear" style="background-image:url(m30/near.png)"></div>
+      <div id="dust"></div>
+    </div>
+    <div id="grain"></div>
+    <div class="L" id="Lplate" style="background-image:url(m30/plate.jpg)"></div>
   </div>
 
-  <div id="plate-name">First Hoot — Master Scene</div>
-  <div id="caption">The Spiral. One scene, built to standard, before the other six are shot.</div>
+  <div id="plate-name">First Hoot — 1932 Master Scene</div>
+  <div id="caption">The Spiral, shot the way they shot them in 1932 — ink, wash, and circles.</div>
 
   <div id="controls">
     <button id="platebtn" type="button">Inspect the whole plate</button>
@@ -159,7 +168,7 @@
     var th = document.createElement('div');
     th.className = 'thumb' + (k===0 ? ' full' : '');
     var ang = (k/N_SLOTS)*360;
-    th.style.transform = 'rotate(' + ang + 'deg) translateY(-74px)';
+    th.style.transform = 'rotate(' + ang + 'deg) translateY(-70px)';
     reel.appendChild(th);
   }
   var dust = document.getElementById('dust');
